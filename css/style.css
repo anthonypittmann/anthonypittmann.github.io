@@ -63,6 +63,11 @@ h1, h2 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   mix-blend-mode: difference;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav.nav--hidden {
+  transform: translateY(-100%);
 }
 
 .nav__mark {
@@ -176,6 +181,7 @@ section {
 
 /* ---------- work / tracklist ---------- */
 .tracklist__row {
+  position: relative;
   display: grid;
   grid-template-columns: 48px 1fr 200px 140px 64px;
   align-items: center;
@@ -185,6 +191,19 @@ section {
   transition: background 0.25s ease;
 }
 
+.tracklist__row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .tracklist:hover .tracklist__row {
   opacity: 0.45;
 }
@@ -192,6 +211,10 @@ section {
 .tracklist__row:hover {
   opacity: 1 !important;
   background: rgba(242, 241, 236, 0.04);
+}
+
+.tracklist__row:hover::after {
+  transform: scaleX(1);
 }
 
 .tracklist__row:nth-child(1) { transition-delay: 0ms, 0ms, 0ms; }

@@ -36,3 +36,25 @@ if (document.fonts && document.fonts.status !== "loaded") {
 } else {
   startReveals();
 }
+
+const nav = document.querySelector(".nav");
+let lastScrollY = window.scrollY;
+
+window.addEventListener(
+  "scroll",
+  () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastScrollY) < 5) return;
+
+    if (y <= 80) {
+      nav.classList.remove("nav--hidden");
+    } else if (y > lastScrollY) {
+      nav.classList.add("nav--hidden");
+    } else {
+      nav.classList.remove("nav--hidden");
+    }
+
+    lastScrollY = y;
+  },
+  { passive: true }
+);
