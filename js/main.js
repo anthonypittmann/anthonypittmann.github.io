@@ -77,3 +77,15 @@ document.querySelectorAll(".tracklist__row").forEach((row) => {
     item.classList.remove("is-active");
   });
 });
+
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const target = document.getElementById(link.getAttribute("href").slice(1));
+    if (!target) return;
+
+    e.preventDefault();
+    const top =
+      target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight;
+    window.scrollTo({ top, behavior: "smooth" });
+  });
+});
