@@ -117,17 +117,6 @@ h1, h2 {
   letter-spacing: -0.01em;
 }
 
-.hero__roles {
-  margin-top: 28px;
-  display: flex;
-  gap: 18px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-}
-
 .hero__base {
   position: absolute;
   bottom: 40px;
