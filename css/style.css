@@ -318,19 +318,19 @@ section {
   transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.tracklist__tags em.tag--mix:hover {
+.tracklist__row:hover .tag--mix {
   color: var(--accent-mix);
   border-color: var(--accent-mix);
   background: color-mix(in srgb, var(--accent-mix) 12%, transparent);
 }
 
-.tracklist__tags em.tag--master:hover {
+.tracklist__row:hover .tag--master {
   color: var(--accent-master);
   border-color: var(--accent-master);
   background: color-mix(in srgb, var(--accent-master) 12%, transparent);
 }
 
-.tracklist__tags em.tag--record:hover {
+.tracklist__row:hover .tag--record {
   color: var(--accent-record);
   border-color: var(--accent-record);
   background: color-mix(in srgb, var(--accent-record) 12%, transparent);
