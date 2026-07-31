@@ -507,3 +507,38 @@ section {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ---------- mobile ---------- */
+@media (max-width: 480px) {
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px 24px;
+  }
+
+  .nav__links {
+    gap: 16px;
+    font-size: 11px;
+  }
+
+  .hero {
+    padding: 0 24px 24px;
+  }
+
+  .hero__base {
+    margin-top: 32px;
+  }
+
+  section {
+    padding: 72px 24px;
+  }
+
+  .section-head {
+    margin-bottom: 40px;
+  }
+
+  .footer {
+    padding: 24px 24px 32px;
+  }
+}
