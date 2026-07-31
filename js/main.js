@@ -58,3 +58,22 @@ window.addEventListener(
   },
   { passive: true }
 );
+
+const previewItems = document.querySelectorAll(".work__preview-item");
+
+document.querySelectorAll(".tracklist__row").forEach((row) => {
+  const cover = row.dataset.cover;
+  const item = document.querySelector(
+    `.work__preview-item[data-cover="${cover}"]`
+  );
+  if (!item) return;
+
+  row.addEventListener("mouseenter", () => {
+    previewItems.forEach((el) => el.classList.remove("is-active"));
+    item.classList.add("is-active");
+  });
+
+  row.addEventListener("mouseleave", () => {
+    item.classList.remove("is-active");
+  });
+});

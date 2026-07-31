@@ -5,6 +5,10 @@
   --line: rgba(242, 241, 236, 0.14);
   --line-strong: rgba(242, 241, 236, 0.3);
 
+  --accent-mix: #5b8cff;
+  --accent-master: #ffb84d;
+  --accent-record: #6fcf97;
+
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-body: "Inter", -apple-system, sans-serif;
@@ -178,6 +182,55 @@ section {
 }
 
 /* ---------- work / tracklist ---------- */
+.work__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.tracklist {
+  flex: 1;
+  min-width: 0;
+}
+
+.work__preview {
+  position: sticky;
+  top: 120px;
+  width: 300px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.work__preview-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.work__preview-item.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.work__preview-item span {
+  font-family: var(--font-display);
+  font-size: 96px;
+  color: var(--line-strong);
+}
+
+@media (max-width: 1000px) {
+  .work__preview {
+    display: none;
+  }
+}
+
 .tracklist__row {
   position: relative;
   display: grid;
@@ -228,6 +281,11 @@ section {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--fg-dim);
+  transition: color 0.25s ease;
+}
+
+.tracklist__row:hover .tracklist__num {
+  color: var(--fg);
 }
 
 .tracklist__title {
@@ -257,6 +315,25 @@ section {
   border-radius: 999px;
   padding: 4px 10px;
   color: var(--fg-dim);
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.tracklist__tags em.tag--mix:hover {
+  color: var(--accent-mix);
+  border-color: var(--accent-mix);
+  background: color-mix(in srgb, var(--accent-mix) 12%, transparent);
+}
+
+.tracklist__tags em.tag--master:hover {
+  color: var(--accent-master);
+  border-color: var(--accent-master);
+  background: color-mix(in srgb, var(--accent-master) 12%, transparent);
+}
+
+.tracklist__tags em.tag--record:hover {
+  color: var(--accent-record);
+  border-color: var(--accent-record);
+  background: color-mix(in srgb, var(--accent-record) 12%, transparent);
 }
 
 .tracklist__time {
