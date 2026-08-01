@@ -350,17 +350,17 @@ section {
    outline/text color, no fill -- matches the rest of the site's
    outlined-pill look instead of reading as a solid colored badge. */
 @media (hover: none) {
-  .tag--mix {
+  .tracklist__tags em.tag--mix {
     color: var(--accent-mix);
     border-color: var(--accent-mix);
   }
 
-  .tag--master {
+  .tracklist__tags em.tag--master {
     color: var(--accent-master);
     border-color: var(--accent-master);
   }
 
-  .tag--record {
+  .tracklist__tags em.tag--record {
     color: var(--accent-record);
     border-color: var(--accent-record);
   }
