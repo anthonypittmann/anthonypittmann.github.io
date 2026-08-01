@@ -271,12 +271,14 @@ section {
   opacity: 0.45;
 }
 
-.tracklist__row:hover {
+.tracklist__row:hover,
+.tracklist__row.is-touched {
   opacity: 1 !important;
   background: rgba(242, 241, 236, 0.04);
 }
 
-.tracklist__row:hover::after {
+.tracklist__row:hover::after,
+.tracklist__row.is-touched::after {
   transform: scaleX(1);
 }
 
@@ -296,7 +298,8 @@ section {
   transition: color 0.25s ease;
 }
 
-.tracklist__row:hover .tracklist__num {
+.tracklist__row:hover .tracklist__num,
+.tracklist__row.is-touched .tracklist__num {
   color: var(--fg);
 }
 

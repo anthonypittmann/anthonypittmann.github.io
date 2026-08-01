@@ -78,6 +78,16 @@ document.querySelectorAll(".tracklist__row").forEach((row) => {
   });
 });
 
+const tracklistRows = document.querySelectorAll(".tracklist__row");
+
+tracklistRows.forEach((row) => {
+  row.addEventListener("click", () => {
+    const wasTouched = row.classList.contains("is-touched");
+    tracklistRows.forEach((r) => r.classList.remove("is-touched"));
+    if (!wasTouched) row.classList.add("is-touched");
+  });
+});
+
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (e) => {
     const target = document.getElementById(link.getAttribute("href").slice(1));
