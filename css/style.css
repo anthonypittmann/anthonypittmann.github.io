@@ -277,9 +277,21 @@ section {
   background: rgba(242, 241, 236, 0.04);
 }
 
+/* Auto-reveal the divider line as each row scrolls into view, staggered
+   per row via --i (set in js/main.js), with a base delay so it draws
+   in just after the row itself has faded in. */
+.tracklist__row.in-view::after {
+  transform: scaleX(1);
+  transition-delay: calc(var(--i, 0) * 60ms + 400ms);
+}
+
+/* Hover/tap should react immediately, not wait on the entrance delay
+   above -- same specificity as the rule above, so source order (this
+   coming after) is what makes it win. */
 .tracklist__row:hover::after,
 .tracklist__row.is-touched::after {
   transform: scaleX(1);
+  transition-delay: 0s;
 }
 
 .tracklist__row:nth-child(1) { transition-delay: 0ms, 0ms, 0ms; }

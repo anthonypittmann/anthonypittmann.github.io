@@ -80,7 +80,9 @@ document.querySelectorAll(".tracklist__row").forEach((row) => {
 
 const tracklistRows = document.querySelectorAll(".tracklist__row");
 
-tracklistRows.forEach((row) => {
+tracklistRows.forEach((row, i) => {
+  row.style.setProperty("--i", i);
+
   row.addEventListener("click", () => {
     const wasTouched = row.classList.contains("is-touched");
     tracklistRows.forEach((r) => r.classList.remove("is-touched"));
