@@ -9,6 +9,8 @@
   --accent-master: #ffb84d;
   --accent-record: #ff5c5c;
 
+  --content-max: 1600px;
+
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-body: "Inter", -apple-system, sans-serif;
@@ -61,6 +63,8 @@ h1, h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  max-width: var(--content-max);
+  margin: 0 auto;
   padding: 28px 40px;
   font-family: var(--font-mono);
   font-size: 13px;
@@ -153,6 +157,8 @@ h1, h2 {
 
 /* ---------- shared section head ---------- */
 section {
+  max-width: var(--content-max);
+  margin: 0 auto;
   padding: 140px 40px;
   position: relative;
   z-index: 2;
@@ -499,6 +505,8 @@ section {
 
 /* ---------- footer ---------- */
 .footer {
+  max-width: var(--content-max);
+  margin: 0 auto;
   padding: 32px 40px 48px;
   display: flex;
   justify-content: space-between;
