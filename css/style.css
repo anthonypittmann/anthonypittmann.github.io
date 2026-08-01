@@ -331,42 +331,50 @@ section {
 }
 
 .tracklist__row:hover .tag--mix {
-  color: var(--accent-mix);
+  color: var(--bg);
   border-color: var(--accent-mix);
-  background: color-mix(in srgb, var(--accent-mix) 12%, transparent);
+  background: var(--accent-mix);
+  font-weight: 700;
 }
 
 .tracklist__row:hover .tag--master {
-  color: var(--accent-master);
+  color: var(--bg);
   border-color: var(--accent-master);
-  background: color-mix(in srgb, var(--accent-master) 12%, transparent);
+  background: var(--accent-master);
+  font-weight: 700;
 }
 
 .tracklist__row:hover .tag--record {
-  color: var(--accent-record);
+  color: var(--bg);
   border-color: var(--accent-record);
-  background: color-mix(in srgb, var(--accent-record) 12%, transparent);
+  background: var(--accent-record);
+  font-weight: 700;
 }
 
 /* Touch devices can't hover, so show each tag's accent color
-   permanently instead of gating it behind a hover state. */
+   permanently instead of gating it behind a hover state. Solid fill
+   rather than a faint tint, since a light tint against a near-black
+   background reads as washed out on high-contrast OLED phone screens. */
 @media (hover: none) {
   .tag--mix {
-    color: var(--accent-mix);
+    color: var(--bg);
     border-color: var(--accent-mix);
-    background: color-mix(in srgb, var(--accent-mix) 12%, transparent);
+    background: var(--accent-mix);
+    font-weight: 700;
   }
 
   .tag--master {
-    color: var(--accent-master);
+    color: var(--bg);
     border-color: var(--accent-master);
-    background: color-mix(in srgb, var(--accent-master) 12%, transparent);
+    background: var(--accent-master);
+    font-weight: 700;
   }
 
   .tag--record {
-    color: var(--accent-record);
+    color: var(--bg);
     border-color: var(--accent-record);
-    background: color-mix(in srgb, var(--accent-record) 12%, transparent);
+    background: var(--accent-record);
+    font-weight: 700;
   }
 }
 
