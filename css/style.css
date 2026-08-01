@@ -231,6 +231,18 @@ section {
   }
 }
 
+.tracklist__cover {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--line-strong);
+}
+
 .tracklist__row {
   position: relative;
   display: grid;
@@ -336,6 +348,28 @@ section {
   background: color-mix(in srgb, var(--accent-record) 12%, transparent);
 }
 
+/* Touch devices can't hover, so show each tag's accent color
+   permanently instead of gating it behind a hover state. */
+@media (hover: none) {
+  .tag--mix {
+    color: var(--accent-mix);
+    border-color: var(--accent-mix);
+    background: color-mix(in srgb, var(--accent-mix) 12%, transparent);
+  }
+
+  .tag--master {
+    color: var(--accent-master);
+    border-color: var(--accent-master);
+    background: color-mix(in srgb, var(--accent-master) 12%, transparent);
+  }
+
+  .tag--record {
+    color: var(--accent-record);
+    border-color: var(--accent-record);
+    background: color-mix(in srgb, var(--accent-record) 12%, transparent);
+  }
+}
+
 .tracklist__time {
   font-family: var(--font-mono);
   font-size: 13px;
@@ -344,15 +378,22 @@ section {
 }
 
 @media (max-width: 720px) {
+  .tracklist__cover {
+    display: flex;
+  }
+
   .tracklist__row {
-    grid-template-columns: 32px 1fr;
+    grid-template-columns: 56px 1fr;
+    column-gap: 16px;
     grid-template-areas:
-      "num title"
-      ". artist"
-      ". tags"
-      ". time";
+      "cover num"
+      "cover title"
+      "cover artist"
+      "cover tags"
+      "cover time";
     row-gap: 6px;
   }
+  .tracklist__cover { grid-area: cover; align-self: start; }
   .tracklist__num { grid-area: num; }
   .tracklist__title { grid-area: title; }
   .tracklist__artist { grid-area: artist; }
@@ -511,15 +552,16 @@ section {
 /* ---------- mobile ---------- */
 @media (max-width: 480px) {
   .nav {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 18px 24px;
+    padding: 18px 20px;
+  }
+
+  .nav__mark {
+    font-size: 11px;
   }
 
   .nav__links {
-    gap: 16px;
-    font-size: 11px;
+    gap: 12px;
+    font-size: 10px;
   }
 
   .hero {
