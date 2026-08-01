@@ -331,50 +331,38 @@ section {
 }
 
 .tracklist__row:hover .tag--mix {
-  color: var(--bg);
+  color: var(--accent-mix);
   border-color: var(--accent-mix);
-  background: var(--accent-mix);
-  font-weight: 700;
 }
 
 .tracklist__row:hover .tag--master {
-  color: var(--bg);
+  color: var(--accent-master);
   border-color: var(--accent-master);
-  background: var(--accent-master);
-  font-weight: 700;
 }
 
 .tracklist__row:hover .tag--record {
-  color: var(--bg);
+  color: var(--accent-record);
   border-color: var(--accent-record);
-  background: var(--accent-record);
-  font-weight: 700;
 }
 
 /* Touch devices can't hover, so show each tag's accent color
-   permanently instead of gating it behind a hover state. Solid fill
-   rather than a faint tint, since a light tint against a near-black
-   background reads as washed out on high-contrast OLED phone screens. */
+   permanently instead of gating it behind a hover state. Just the
+   outline/text color, no fill -- matches the rest of the site's
+   outlined-pill look instead of reading as a solid colored badge. */
 @media (hover: none) {
   .tag--mix {
-    color: var(--bg);
+    color: var(--accent-mix);
     border-color: var(--accent-mix);
-    background: var(--accent-mix);
-    font-weight: 700;
   }
 
   .tag--master {
-    color: var(--bg);
+    color: var(--accent-master);
     border-color: var(--accent-master);
-    background: var(--accent-master);
-    font-weight: 700;
   }
 
   .tag--record {
-    color: var(--bg);
+    color: var(--accent-record);
     border-color: var(--accent-record);
-    background: var(--accent-record);
-    font-weight: 700;
   }
 }
 
