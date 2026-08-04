@@ -1,4 +1,6 @@
 :root {
+  color-scheme: dark;
+
   --bg: #111110;
   --fg: #f2f1ec;
   --fg-dim: #8c8c88;
@@ -20,6 +22,9 @@
 
 * { box-sizing: border-box; }
 
+html {
+  background: var(--bg);
+}
 
 body {
   margin: 0;
