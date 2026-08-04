@@ -90,6 +90,69 @@ tracklistRows.forEach((row, i) => {
   });
 });
 
+let activeWavesurfer = null;
+
+function pauseOthers(current) {
+  if (activeWavesurfer && activeWavesurfer !== current) {
+    activeWavesurfer.pause();
+  }
+  activeWavesurfer = current;
+}
+
+// Waveforms are created eagerly (rather than lazily on first play) so the
+// list reads as a proper track list right away. That's fine while every
+// row shares one small placeholder file -- if these get swapped for real,
+// individually-sized audio files, switch this to lazy-create-on-first-play
+// (or an IntersectionObserver) so 8 real tracks don't all download at once.
+const accentWaveform = getComputedStyle(document.documentElement)
+  .getPropertyValue("--accent-waveform")
+  .trim();
+
+document.querySelectorAll(".tracklist__play").forEach((button) => {
+  const player = button.parentElement;
+  const waveformEl = player.querySelector(".tracklist__waveform");
+
+  const wavesurfer = WaveSurfer.create({
+    container: waveformEl,
+    waveColor: "#f2f1ec",
+    progressColor: accentWaveform,
+    cursorColor: accentWaveform,
+    cursorWidth: 2,
+    barWidth: 2,
+    barGap: 1,
+    barRadius: 4,
+    height: 36,
+    normalize: true,
+    interact: true,
+    hideScrollbar: true,
+  });
+  wavesurfer.load(button.dataset.audio);
+
+  wavesurfer.on("play", () => button.classList.add("is-playing"));
+  wavesurfer.on("pause", () => button.classList.remove("is-playing"));
+  wavesurfer.on("finish", () => button.classList.remove("is-playing"));
+
+  // Clicking/dragging on the waveform itself also starts playback,
+  // not just the button.
+  wavesurfer.on("interaction", () => {
+    if (!wavesurfer.isPlaying()) {
+      pauseOthers(wavesurfer);
+      wavesurfer.play();
+    }
+  });
+
+  button.addEventListener("click", (e) => {
+    e.stopPropagation();
+
+    if (wavesurfer.isPlaying()) {
+      wavesurfer.pause();
+    } else {
+      pauseOthers(wavesurfer);
+      wavesurfer.play();
+    }
+  });
+});
+
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (e) => {
     const target = document.getElementById(link.getAttribute("href").slice(1));
