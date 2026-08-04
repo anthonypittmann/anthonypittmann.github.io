@@ -60,35 +60,39 @@ window.addEventListener(
 );
 
 const previewItems = document.querySelectorAll(".work__preview-item");
+const tracklistRows = document.querySelectorAll(".tracklist__row");
 
-document.querySelectorAll(".tracklist__row").forEach((row) => {
-  const cover = row.dataset.cover;
+// Selecting a row (by hover on desktop, or tap on mobile) highlights it,
+// lights up its tags, and swaps in its cover art -- and all of that stays
+// in place once the pointer leaves, showing whichever track was selected
+// last, rather than reverting the moment you stop hovering.
+function selectRow(row) {
+  tracklistRows.forEach((r) => r.classList.remove("is-touched"));
+  row.classList.add("is-touched");
+
   const item = document.querySelector(
-    `.work__preview-item[data-cover="${cover}"]`
+    `.work__preview-item[data-cover="${row.dataset.cover}"]`
   );
-  if (!item) return;
-
-  row.addEventListener("mouseenter", () => {
+  if (item) {
     previewItems.forEach((el) => el.classList.remove("is-active"));
     item.classList.add("is-active");
-  });
-
-  row.addEventListener("mouseleave", () => {
-    item.classList.remove("is-active");
-  });
-});
-
-const tracklistRows = document.querySelectorAll(".tracklist__row");
+  }
+}
 
 tracklistRows.forEach((row, i) => {
   row.style.setProperty("--i", i);
-
-  row.addEventListener("click", () => {
-    const wasTouched = row.classList.contains("is-touched");
-    tracklistRows.forEach((r) => r.classList.remove("is-touched"));
-    if (!wasTouched) row.classList.add("is-touched");
-  });
+  row.addEventListener("mouseenter", () => selectRow(row));
+  row.addEventListener("click", () => selectRow(row));
 });
+
+function formatTime(seconds) {
+  if (!isFinite(seconds)) return "0:00";
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60)
+    .toString()
+    .padStart(2, "0");
+  return `${m}:${s}`;
+}
 
 let activeWavesurfer = null;
 
@@ -109,8 +113,10 @@ const accentWaveform = getComputedStyle(document.documentElement)
   .trim();
 
 document.querySelectorAll(".tracklist__play").forEach((button) => {
+  const row = button.closest(".tracklist__row");
   const player = button.parentElement;
   const waveformEl = player.querySelector(".tracklist__waveform");
+  const timeEl = row.querySelector(".tracklist__time");
 
   const wavesurfer = WaveSurfer.create({
     container: waveformEl,
@@ -121,13 +127,18 @@ document.querySelectorAll(".tracklist__play").forEach((button) => {
     barWidth: 2,
     barGap: 1,
     barRadius: 4,
-    barHeight: 1.6,
     height: 44,
     normalize: true,
     interact: true,
     hideScrollbar: true,
   });
   wavesurfer.load(button.dataset.audio);
+
+  // Show the audio file's real length once it's loaded, instead of the
+  // placeholder duration text.
+  wavesurfer.on("ready", () => {
+    timeEl.textContent = formatTime(wavesurfer.getDuration());
+  });
 
   wavesurfer.on("play", () => button.classList.add("is-playing"));
   wavesurfer.on("pause", () => button.classList.remove("is-playing"));
@@ -144,6 +155,7 @@ document.querySelectorAll(".tracklist__play").forEach((button) => {
 
   button.addEventListener("click", (e) => {
     e.stopPropagation();
+    selectRow(row);
 
     if (wavesurfer.isPlaying()) {
       wavesurfer.pause();
