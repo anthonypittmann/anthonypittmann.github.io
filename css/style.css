@@ -366,22 +366,26 @@ section {
   transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.tracklist__row:hover .tag--mix {
+.tracklist__row:hover .tag--mix,
+.tracklist__row.is-touched .tag--mix {
   color: var(--accent-mix);
   border-color: var(--accent-mix);
 }
 
-.tracklist__row:hover .tag--master {
+.tracklist__row:hover .tag--master,
+.tracklist__row.is-touched .tag--master {
   color: var(--accent-master);
   border-color: var(--accent-master);
 }
 
-.tracklist__row:hover .tag--record {
+.tracklist__row:hover .tag--record,
+.tracklist__row.is-touched .tag--record {
   color: var(--accent-record);
   border-color: var(--accent-record);
 }
 
-.tracklist__row:hover .tag--alt {
+.tracklist__row:hover .tag--alt,
+.tracklist__row.is-touched .tag--alt {
   color: var(--accent-alt);
   border-color: var(--accent-alt);
 }

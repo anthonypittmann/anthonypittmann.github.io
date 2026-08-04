@@ -135,18 +135,29 @@ document.querySelectorAll(".tracklist__play").forEach((button) => {
   wavesurfer.load(button.dataset.audio);
 
   // Show the audio file's real length once it's loaded, instead of the
-  // placeholder duration text.
+  // placeholder duration text. Once playback starts (or the user jumps
+  // around by clicking/dragging the waveform), the same element switches
+  // to tracking the current playhead position, and resets back to the
+  // full duration when the track ends.
   wavesurfer.on("ready", () => {
     timeEl.textContent = formatTime(wavesurfer.getDuration());
   });
 
+  wavesurfer.on("timeupdate", (currentTime) => {
+    timeEl.textContent = formatTime(currentTime);
+  });
+
   wavesurfer.on("play", () => button.classList.add("is-playing"));
   wavesurfer.on("pause", () => button.classList.remove("is-playing"));
-  wavesurfer.on("finish", () => button.classList.remove("is-playing"));
+  wavesurfer.on("finish", () => {
+    button.classList.remove("is-playing");
+    timeEl.textContent = formatTime(wavesurfer.getDuration());
+  });
 
   // Clicking/dragging on the waveform itself also starts playback,
   // not just the button.
   wavesurfer.on("interaction", () => {
+    timeEl.textContent = formatTime(wavesurfer.getCurrentTime());
     if (!wavesurfer.isPlaying()) {
       pauseOthers(wavesurfer);
       wavesurfer.play();
