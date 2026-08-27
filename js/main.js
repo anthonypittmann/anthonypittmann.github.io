@@ -102,6 +102,15 @@ function formatTime(seconds) {
 // Share -> Embed track) on its .tracklist__player as data-spotify-track,
 // with no button/waveform markup inside -- this fills it in.
 document.querySelectorAll(".tracklist__player[data-spotify-track]").forEach((player) => {
+  // The rounding/clipping lives on this wrapper div, not the iframe
+  // itself -- rounding an iframe directly can leave a 1px corner gap
+  // (iframes get their own GPU compositing layer, and the rounded clip
+  // mask doesn't always cover the highest-curvature point cleanly). A
+  // plain div doesn't have that issue, so the iframe sits inside it as
+  // a full-bleed rectangle and the wrapper does the actual rounding.
+  const wrap = document.createElement("div");
+  wrap.className = "spotify-embed";
+
   const iframe = document.createElement("iframe");
   iframe.src = `https://open.spotify.com/embed/track/${player.dataset.spotifyTrack}?utm_source=generator&theme=0`;
   iframe.width = "100%";
@@ -109,7 +118,9 @@ document.querySelectorAll(".tracklist__player[data-spotify-track]").forEach((pla
   iframe.frameBorder = "0";
   iframe.loading = "lazy";
   iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-  player.appendChild(iframe);
+
+  wrap.appendChild(iframe);
+  player.appendChild(wrap);
 });
 
 let activeWavesurfer = null;
