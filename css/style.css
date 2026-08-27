@@ -667,8 +667,8 @@ section {
    (not recolored to match the site) since it's a certification mark,
    not decoration; only size/spacing are styled here. Not a link
    (deliberately -- doesn't send visitors off to cansumer.ca), so no
-   hover state; the image's own curved text is too small to read at a
-   glance, so a plain-text label sits next to it as the real content. */
+   hover state; the plain-text label next to it is the real readable
+   content, since the badge's own curved text is illegible this small. */
 .footer__badge {
   display: inline-flex;
   align-items: center;
@@ -676,10 +676,24 @@ section {
   opacity: 0.85;
 }
 
-.footer__badge img {
+/* Crops the badge down to just the maple leaf, cutting off the outer
+   black ring/text -- measured the source image's leaf bounding box
+   (roughly centered, ~56% width / ~61% height of the 483x484 source)
+   to pick the scale factor rather than eyeballing it. */
+.footer__badge-mark {
   display: block;
   width: 40px;
   height: 40px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.footer__badge-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.62);
 }
 
 /* ---------- scroll reveal ---------- */
