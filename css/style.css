@@ -320,13 +320,14 @@ section {
   transition-delay: 0s;
 }
 
-/* Touch devices have no :hover. Two equivalents there, both scoped to
-   hover:none so they don't reintroduce "stays lit" behavior on desktop:
-   tap-to-reveal (.is-touched, set on click in js/main.js), and .in-frame,
-   which continuously tracks whichever row is centered in the viewport
-   as the user scrolls (also js/main.js, via IntersectionObserver). */
+/* Touch devices have no :hover, so .in-frame (js/main.js, via
+   IntersectionObserver) is the sole trigger there -- whichever row is
+   currently centered in the viewport as the user scrolls. Tap-to-select
+   used to also drive this via .is-touched, but that produced two lines
+   lit at once (the tapped row + whatever scrolled into frame after),
+   so tapping a row no longer sets .is-touched on touch devices at all
+   (see js/main.js) and only .in-frame is scoped in here now. */
 @media (hover: none) {
-  .tracklist__row.is-touched::after,
   .tracklist__row.in-frame::after {
     transform: scaleX(1);
     transition-delay: 0s;

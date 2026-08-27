@@ -79,18 +79,28 @@ function selectRow(row) {
   }
 }
 
+// Tapping a row to select it (the touch equivalent of hover) is
+// deliberately not wired up here -- only on hover-capable (mouse)
+// devices. On iPhone it produced a second, independent "selected" row
+// alongside the scroll-tracked .in-frame row below, showing two
+// divider lines lit at once. The play button's own click handler still
+// calls selectRow() regardless of device -- that's an explicit action,
+// not an implicit "tap the row" one, and is left alone.
+const hasHover = window.matchMedia("(hover: hover)").matches;
+
 tracklistRows.forEach((row, i) => {
   row.style.setProperty("--i", i);
   row.addEventListener("mouseenter", () => selectRow(row));
-  row.addEventListener("click", () => selectRow(row));
+  if (hasHover) {
+    row.addEventListener("click", () => selectRow(row));
+  }
 });
 
 // Touch devices have no :hover, so the divider line there (v39 made it
 // hover-only on desktop) instead tracks whichever row is currently
-// centered in the viewport, continuously updating as the user scrolls --
-// not a one-time reveal, and independent of the tap-to-select .is-touched
-// state above. Desktop is untouched (this whole block no-ops there).
-if (window.matchMedia("(hover: none)").matches) {
+// centered in the viewport, continuously updating as the user scrolls.
+// This is now the only thing driving the line on touch (see above).
+if (!hasHover) {
   const frameObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
