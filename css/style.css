@@ -89,7 +89,7 @@ h1, h2 {
 .nav__mark {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-weight: 700;
   opacity: 0.9;
   transition: opacity 0.25s ease;
@@ -97,8 +97,8 @@ h1, h2 {
 
 .nav__mark-icon {
   display: block;
-  height: 20px;
-  width: 20px;
+  height: 32px;
+  width: 32px;
 }
 
 .nav__mark:hover {
@@ -665,15 +665,21 @@ section {
 
 /* Third-party verification badge -- left at its own issued colors
    (not recolored to match the site) since it's a certification mark,
-   not decoration; only size/spacing/hover are styled here. */
+   not decoration; only size/spacing are styled here. Not a link
+   (deliberately -- doesn't send visitors off to cansumer.ca), so no
+   hover state; the image's own curved text is too small to read at a
+   glance, so a plain-text label sits next to it as the real content. */
 .footer__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   opacity: 0.85;
 }
 
 .footer__badge img {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 56px;
+  height: 56px;
 }
 
 /* ---------- scroll reveal ---------- */
@@ -735,12 +741,12 @@ section {
 
   .nav__mark {
     font-size: 11px;
-    gap: 6px;
+    gap: 8px;
   }
 
   .nav__mark-icon {
-    height: 15px;
-    width: 15px;
+    height: 24px;
+    width: 24px;
   }
 
   .nav__links {
