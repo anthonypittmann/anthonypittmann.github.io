@@ -645,12 +645,35 @@ section {
   margin: 0 auto;
   padding: 32px 40px 48px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--fg-dim);
+}
+
+.footer a {
+  opacity: 0.75;
+  transition: opacity 0.25s ease;
+}
+
+.footer a:hover {
+  opacity: 1;
+}
+
+/* Third-party verification badge -- left at its own issued colors
+   (not recolored to match the site) since it's a certification mark,
+   not decoration; only size/spacing/hover are styled here. */
+.footer__badge {
+  opacity: 0.85;
+}
+
+.footer__badge img {
+  display: block;
+  width: 40px;
+  height: 40px;
 }
 
 /* ---------- scroll reveal ---------- */
@@ -743,5 +766,8 @@ section {
 
   .footer {
     padding: 24px 24px 32px;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
   }
 }
