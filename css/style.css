@@ -677,9 +677,12 @@ section {
 }
 
 /* Crops the badge down to just the maple leaf, cutting off the outer
-   black ring/text -- measured the source image's leaf bounding box
-   (roughly centered, ~56% width / ~61% height of the 483x484 source)
-   to pick the scale factor rather than eyeballing it. */
+   black ring/text. object-fit:cover + transform:scale(s) shows a
+   centered window of 1/s of the source image's diameter -- measured
+   the source (483x484): black ring/text starts at ~73.3% radius from
+   center, leaf itself spans ~56%/61% width/height. scale(1.48) shows
+   ~67.6% (comfortably inside the ring boundary, more margin around
+   the leaf than the tighter scale(1.62) used originally). */
 .footer__badge-mark {
   display: block;
   width: 40px;
@@ -693,7 +696,7 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.62);
+  transform: scale(1.48);
 }
 
 /* ---------- scroll reveal ---------- */
