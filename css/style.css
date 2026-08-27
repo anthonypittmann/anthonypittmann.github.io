@@ -293,8 +293,15 @@ section {
   transition: transform 0.9s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.tracklist:hover .tracklist__row {
-  opacity: 0.45;
+/* Dims every other row to spotlight whichever one you're on -- a mouse
+   hover trick, so scoped to hover-capable devices only. On iPhone,
+   tapping a row can trigger a lingering :hover on the list container
+   (iOS's sticky-hover-after-tap quirk), which greyed out the whole
+   list instead of just spotlighting one row -- not wanted on touch. */
+@media (hover: hover) {
+  .tracklist:hover .tracklist__row {
+    opacity: 0.45;
+  }
 }
 
 .tracklist__row:hover,
