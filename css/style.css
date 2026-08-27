@@ -436,6 +436,13 @@ section {
   margin-top: 18px;
 }
 
+.tracklist__player iframe {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
 .tracklist__play {
   flex-shrink: 0;
   display: flex;

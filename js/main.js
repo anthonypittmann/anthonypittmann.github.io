@@ -108,7 +108,6 @@ document.querySelectorAll(".tracklist__player[data-spotify-track]").forEach((pla
   iframe.height = "152";
   iframe.frameBorder = "0";
   iframe.loading = "lazy";
-  iframe.style.borderRadius = "12px";
   iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
   player.appendChild(iframe);
 });
