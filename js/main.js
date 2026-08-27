@@ -85,6 +85,27 @@ tracklistRows.forEach((row, i) => {
   row.addEventListener("click", () => selectRow(row));
 });
 
+// Touch devices have no :hover, so the divider line there (v39 made it
+// hover-only on desktop) instead tracks whichever row is currently
+// centered in the viewport, continuously updating as the user scrolls --
+// not a one-time reveal, and independent of the tap-to-select .is-touched
+// state above. Desktop is untouched (this whole block no-ops there).
+if (window.matchMedia("(hover: none)").matches) {
+  const frameObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("in-frame", entry.isIntersecting);
+      });
+    },
+    // Thin band around vertical center of the viewport -- a row only
+    // counts as "in frame" while it's crossing roughly the middle 10%
+    // of the screen, so only one row (rarely zero, mid-scroll) is ever
+    // lit at once.
+    { threshold: 0, rootMargin: "-45% 0px -45% 0px" }
+  );
+  tracklistRows.forEach((row) => frameObserver.observe(row));
+}
+
 function formatTime(seconds) {
   if (!isFinite(seconds)) return "0:00";
   const m = Math.floor(seconds / 60);
