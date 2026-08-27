@@ -94,6 +94,25 @@ function formatTime(seconds) {
   return `${m}:${s}`;
 }
 
+// Rows for tracks that are actually released on Spotify use Spotify's own
+// official embed player instead of the custom waveform -- a play there
+// counts as a real Spotify stream (same royalty rules as the app), unlike
+// the self-hosted waveform player which doesn't pay the artist anything.
+// Mark a row for this by putting the Spotify track ID (from Spotify's
+// Share -> Embed track) on its .tracklist__player as data-spotify-track,
+// with no button/waveform markup inside -- this fills it in.
+document.querySelectorAll(".tracklist__player[data-spotify-track]").forEach((player) => {
+  const iframe = document.createElement("iframe");
+  iframe.src = `https://open.spotify.com/embed/track/${player.dataset.spotifyTrack}?utm_source=generator&theme=0`;
+  iframe.width = "100%";
+  iframe.height = "152";
+  iframe.frameBorder = "0";
+  iframe.loading = "lazy";
+  iframe.style.borderRadius = "12px";
+  iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+  player.appendChild(iframe);
+});
+
 let activeWavesurfer = null;
 
 function pauseOthers(current) {
@@ -108,11 +127,13 @@ function pauseOthers(current) {
 // row shares one small placeholder file -- if these get swapped for real,
 // individually-sized audio files, switch this to lazy-create-on-first-play
 // (or an IntersectionObserver) so 8 real tracks don't all download at once.
+// Rows using the Spotify embed (data-spotify-track, handled above) are
+// skipped here since they have no .tracklist__play button to wire up.
 const accentWaveform = getComputedStyle(document.documentElement)
   .getPropertyValue("--accent-waveform")
   .trim();
 
-document.querySelectorAll(".tracklist__play").forEach((button) => {
+document.querySelectorAll(".tracklist__player:not([data-spotify-track]) .tracklist__play").forEach((button) => {
   const row = button.closest(".tracklist__row");
   const player = button.parentElement;
   const waveformEl = player.querySelector(".tracklist__waveform");
