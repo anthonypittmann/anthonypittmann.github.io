@@ -87,18 +87,9 @@ h1, h2 {
 }
 
 .nav__mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   font-weight: 700;
   opacity: 0.9;
   transition: opacity 0.25s ease;
-}
-
-.nav__mark-icon {
-  display: block;
-  height: 40px;
-  width: 40px;
 }
 
 .nav__mark:hover {
@@ -758,12 +749,6 @@ section {
 
   .nav__mark {
     font-size: 11px;
-    gap: 8px;
-  }
-
-  .nav__mark-icon {
-    height: 30px;
-    width: 30px;
   }
 
   .nav__links {
