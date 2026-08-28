@@ -100,20 +100,52 @@ tracklistRows.forEach((row, i) => {
 // hover-only on desktop) instead tracks whichever row is currently
 // centered in the viewport, continuously updating as the user scrolls.
 // This is now the only thing driving the line on touch (see above).
+//
+// This used to be an IntersectionObserver with a thin rootMargin band,
+// but that stopped working reliably on iOS Safari specifically for the
+// Spotify row -- a cross-origin iframe inside the observed element
+// appears to make isIntersecting unreliable there (a known category of
+// WebKit bugs, not something specific to our markup). Plain scroll-
+// position math sidesteps that entirely: on every scroll tick, find
+// whichever row's own center is closest to the viewport's center and
+// mark only that one in-frame. No IntersectionObserver involved.
 if (!hasHover) {
-  const frameObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("in-frame", entry.isIntersecting);
+  function updateInFrameRow() {
+    const viewportCenter = window.innerHeight / 2;
+    let closestRow = null;
+    let closestDistance = Infinity;
+
+    tracklistRows.forEach((row) => {
+      const rect = row.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return; // off-screen
+      const rowCenter = rect.top + rect.height / 2;
+      const distance = Math.abs(rowCenter - viewportCenter);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestRow = row;
+      }
+    });
+
+    tracklistRows.forEach((row) => {
+      row.classList.toggle("in-frame", row === closestRow);
+    });
+  }
+
+  let frameTickScheduled = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (frameTickScheduled) return;
+      frameTickScheduled = true;
+      requestAnimationFrame(() => {
+        updateInFrameRow();
+        frameTickScheduled = false;
       });
     },
-    // Thin band around vertical center of the viewport -- a row only
-    // counts as "in frame" while it's crossing roughly the middle 10%
-    // of the screen, so only one row (rarely zero, mid-scroll) is ever
-    // lit at once.
-    { threshold: 0, rootMargin: "-45% 0px -45% 0px" }
+    { passive: true }
   );
-  tracklistRows.forEach((row) => frameObserver.observe(row));
+
+  updateInFrameRow();
 }
 
 function formatTime(seconds) {
