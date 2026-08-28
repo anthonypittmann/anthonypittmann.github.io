@@ -131,6 +131,20 @@ if (!hasHover) {
     });
   }
 
+  // Same idea as the tracklist rows above, but for the single contact
+  // email link rather than picking among several -- just checks
+  // whether it's currently sitting within a band around vertical
+  // center of the screen.
+  const contactEmail = document.querySelector(".contact__email");
+  function updateEmailInFrame() {
+    if (!contactEmail) return;
+    const rect = contactEmail.getBoundingClientRect();
+    const bandTop = window.innerHeight * 0.45;
+    const bandBottom = window.innerHeight * 0.55;
+    const inBand = rect.bottom > bandTop && rect.top < bandBottom;
+    contactEmail.classList.toggle("in-frame", inBand);
+  }
+
   let frameTickScheduled = false;
   window.addEventListener(
     "scroll",
@@ -139,6 +153,7 @@ if (!hasHover) {
       frameTickScheduled = true;
       requestAnimationFrame(() => {
         updateInFrameRow();
+        updateEmailInFrame();
         frameTickScheduled = false;
       });
     },
@@ -146,6 +161,7 @@ if (!hasHover) {
   );
 
   updateInFrameRow();
+  updateEmailInFrame();
 }
 
 function formatTime(seconds) {
