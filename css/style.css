@@ -272,7 +272,7 @@ section {
 .tracklist__row {
   position: relative;
   display: grid;
-  grid-template-columns: 48px 1fr 200px 140px 90px;
+  grid-template-columns: 48px minmax(0, 1fr) 180px 210px 60px;
   align-items: center;
   gap: 24px;
   padding: 26px 0;
@@ -280,13 +280,24 @@ section {
   transition: background 0.25s ease;
 }
 
-/* Mid-width screens: tighten the fixed columns so long song titles
-   aren't squeezed into a narrow column. */
+/* Mid-width screens: stack the artist under the title so neither the
+   title nor the longer tags get squeezed. */
 @media (min-width: 721px) and (max-width: 1280px) {
   .tracklist__row {
-    grid-template-columns: 32px minmax(0, 1fr) 140px 140px 36px;
-    gap: 16px;
+    grid-template-columns: 32px minmax(0, 1fr) 210px 36px;
+    grid-template-areas:
+      "num title tags time"
+      "num artist tags time"
+      "player player player player";
+    column-gap: 16px;
+    row-gap: 4px;
   }
+  .tracklist__num { grid-area: num; }
+  .tracklist__title { grid-area: title; }
+  .tracklist__artist { grid-area: artist; }
+  .tracklist__tags { grid-area: tags; }
+  .tracklist__time { grid-area: time; }
+  .tracklist__player { grid-area: player; }
 }
 
 .tracklist__row::after {
