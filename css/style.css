@@ -211,10 +211,30 @@ section {
   position: sticky;
   top: 120px;
   width: 300px;
-  aspect-ratio: 1 / 1;
   flex-shrink: 0;
+}
+
+.work__preview-art {
+  position: relative;
+  aspect-ratio: 1 / 1;
   border: 1px solid var(--line);
   overflow: hidden;
+}
+
+.work__preview-title {
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.work__preview-artist {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
 }
 
 .work__preview-item {
@@ -1060,34 +1080,7 @@ section {
 /* a little more air in the name: between the two lines and between letters */
 .hero__title { line-height: 1.02; letter-spacing: 0.012em; }
 
-/* ---------- hero atmosphere (trial) ---------- */
 html, body { overflow-x: clip; }
-.hero__fx {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  /* fade out before the next section so there is no hard edge */
-  -webkit-mask-image: linear-gradient(#000 65%, transparent);
-  mask-image: linear-gradient(#000 65%, transparent);
-}
-.hero__fx span { position: absolute; opacity: 0; transition: opacity 0.6s ease; }
-
-.fx-glow {
-  width: 1100px;
-  height: 1100px;
-  left: calc(38% - 550px);
-  top: calc(55% - 550px);
-  background: radial-gradient(closest-side, rgba(242, 241, 236, 0.085), rgba(242, 241, 236, 0.03) 45%, transparent);
-  translate: var(--gx, 0px) var(--gy, 0px);
-}
-.hero__fx .fx-glow { transition: opacity 0.6s ease, translate 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
-.has-glow .hero__fx .fx-glow { opacity: 1; }
-
 
 /* menu links sweep their underline like Instagram: on hover, or while tapped */
 .nav__links a::after { transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1); }
@@ -1105,21 +1098,6 @@ body::after {
   opacity: 0.045;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* full-width glow behind Contact */
-.contact::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  z-index: -1;
-  pointer-events: none;
-}
-.contact::before {
-  background: radial-gradient(ellipse 60% 55% at 35% 58%, rgba(242, 241, 236, 0.085), rgba(242, 241, 236, 0.028) 50%, transparent 100%);
-}
-
 /* newer iPhones show the page behind the clock, so a slid-away menu still
    peeked through there: fade it out as it slides */
 .nav { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }

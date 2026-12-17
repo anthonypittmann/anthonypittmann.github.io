@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=101">
+<link rel="stylesheet" href="css/style.css?v=102">
 <link rel="stylesheet" href="css/player.css?v=1">
 </head>
 <body>
@@ -46,10 +46,7 @@
 
 <main>
 
-  <section id="top" class="hero has-glow">
-    <div class="hero__fx" aria-hidden="true">
-      <span class="fx-glow"></span>
-    </div>
+  <section id="top" class="hero">
     <p class="hero__eyebrow flow-words">Mixing &amp; Recording Engineer — Producer</p>
 
     <h1 class="hero__title">
@@ -114,9 +111,13 @@
       </ol>
 
       <div class="work__preview" aria-hidden="true">
-        <div class="work__preview-item" data-cover="1"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0271412b00ddd10dc981604df3" alt="The Precipice (Writer's Cut) artwork" loading="lazy"></div>
-        <div class="work__preview-item" data-cover="2"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27331ba103bd535b0fa8a6238da" alt="Overdose single artwork" loading="lazy"></div>
-        <div class="work__preview-item" data-cover="3"><span>03</span></div>
+        <div class="work__preview-art">
+          <div class="work__preview-item is-active" data-cover="1"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0271412b00ddd10dc981604df3" alt="The Precipice (Writer's Cut) artwork" loading="lazy"></div>
+          <div class="work__preview-item" data-cover="2"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27331ba103bd535b0fa8a6238da" alt="Overdose single artwork" loading="lazy"></div>
+          <div class="work__preview-item" data-cover="3"><span>03</span></div>
+        </div>
+        <p class="work__preview-title">The Precipice (Writer's Cut)</p>
+        <p class="work__preview-artist">The New Mary Jane</p>
       </div>
     </div>
   </section>
@@ -192,6 +193,6 @@
 </main>
 
 <script src="js/player.js?v=1"></script>
-<script src="js/main.js?v=65"></script>
+<script src="js/main.js?v=66"></script>
 </body>
 </html>

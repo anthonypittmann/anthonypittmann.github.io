@@ -76,6 +76,10 @@ function selectRow(row) {
   if (item) {
     previewItems.forEach((el) => el.classList.remove("is-active"));
     item.classList.add("is-active");
+    document.querySelector(".work__preview-title").textContent =
+      row.querySelector(".tracklist__title").textContent;
+    document.querySelector(".work__preview-artist").textContent =
+      row.querySelector(".tracklist__artist").textContent;
   }
 }
 
@@ -321,28 +325,6 @@ if (heroCard && !window.matchMedia("(hover: hover)").matches) {
 }
 // iOS only shows pressed (:active) styles when a touch listener exists.
 document.addEventListener("touchstart", () => {}, { passive: true });
-
-// Hero atmosphere: the glow follows the mouse, or drifts with scrolling on phones.
-const heroEl = document.querySelector(".hero");
-const glow = document.querySelector(".fx-glow");
-if (heroEl && glow) {
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const move = (x, y) => {
-    glow.style.setProperty("--gx", `${x}px`);
-    glow.style.setProperty("--gy", `${y}px`);
-  };
-  if (!still && window.matchMedia("(hover: hover)").matches) {
-    heroEl.addEventListener("mousemove", (e) => {
-      move((e.clientX - window.innerWidth * 0.38) * 0.45, (e.clientY - window.innerHeight * 0.55) * 0.45);
-    });
-    heroEl.addEventListener("mouseleave", () => move(0, 0));
-  } else if (!still) {
-    window.addEventListener("scroll", () => requestAnimationFrame(() => {
-      const y = Math.min(window.scrollY, window.innerHeight);
-      move(y * 0.35, y * 0.2);
-    }), { passive: true });
-  }
-}
 
 // Phones: the About bubble pops while it is in the middle of the screen.
 const aboutCard = document.querySelector(".about__card");
