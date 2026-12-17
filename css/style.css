@@ -486,7 +486,9 @@ section {
 .tracklist__player .spotify-embed {
   flex: 1;
   min-width: 0;
-  border-radius: 12px;
+  /* Deeper than Spotify's own 12px corners, to trim the faint seam there.
+     Invisible as a shape because the card matches the background. */
+  border-radius: 24px;
   overflow: hidden;
   background: var(--bg);
 }
@@ -495,6 +497,20 @@ section {
   display: block;
   width: 100%;
   border: 0;
+}
+
+/* Spotify's dark card is a fixed grey (31,31,31) that can't be styled
+   from outside. A contrast nudge maps it onto the page background
+   (17,17,16) while white text and buttons stay white. On a highlighted
+   row, a smaller nudge matches the row's lighter tint instead. */
+.tracklist__player .spotify-embed iframe {
+  filter: contrast(1.145);
+  transition: filter 0.25s ease;
+}
+
+.tracklist__row:hover .spotify-embed iframe,
+.tracklist__row.is-touched .spotify-embed iframe {
+  filter: contrast(1.052);
 }
 
 .tracklist__play {
