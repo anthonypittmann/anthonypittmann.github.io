@@ -280,6 +280,15 @@ section {
   transition: background 0.25s ease;
 }
 
+/* Mid-width screens: tighten the fixed columns so long song titles
+   aren't squeezed into a narrow column. */
+@media (min-width: 721px) and (max-width: 1280px) {
+  .tracklist__row {
+    grid-template-columns: 32px minmax(0, 1fr) 140px 140px 36px;
+    gap: 16px;
+  }
+}
+
 .tracklist__row::after {
   content: "";
   position: absolute;
@@ -342,6 +351,7 @@ section {
 .tracklist__row:nth-child(6) { transition-delay: 300ms, 300ms, 0ms; }
 .tracklist__row:nth-child(7) { transition-delay: 360ms, 360ms, 0ms; }
 .tracklist__row:nth-child(8) { transition-delay: 420ms, 420ms, 0ms; }
+.tracklist__row:nth-child(9) { transition-delay: 480ms, 480ms, 0ms; }
 
 .tracklist__num {
   font-family: var(--font-mono);
