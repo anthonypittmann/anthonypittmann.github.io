@@ -8,9 +8,9 @@
   --line-strong: rgba(242, 241, 236, 0.3);
 
   --accent-mix: #5b8cff;
-  --accent-master: #ffb84d;
+  --accent-master: #e2702a;
   --accent-record: #ff5c5c;
-  --accent-alt: #c084fc;
+  --accent-alt: #f0b2c4;
   --accent-addmix: #3ed6a6;
   --accent-waveform: #4d9bff;
 
@@ -299,6 +299,8 @@ section {
   .tracklist__tags { grid-area: tags; }
   .tracklist__time { grid-area: time; }
   .tracklist__player { grid-area: player; }
+  /* several job titles: room for two side by side */
+  .tracklist__row:has(.tracklist__tags em + em) { grid-template-columns: 32px minmax(0, 1fr) 300px 36px; }
 }
 
 .tracklist__row::after {
@@ -400,72 +402,28 @@ section {
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 4px 10px;
+  border: 0;
+  border-left: 2px solid var(--line-strong);
+  border-radius: 0;
+  padding: 1px 0 1px 8px;
   color: var(--fg-dim);
   transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.tracklist__row:hover .tag--mix,
-.tracklist__row.is-touched .tag--mix {
-  color: var(--accent-mix);
-  border-color: var(--accent-mix);
+/* side bars: grey until it's the track you're on, then the bar takes its colour:
+   hover on a computer, in view on a phone */
+.tag--mix { --tag: var(--accent-mix); }
+.tag--addmix { --tag: var(--accent-addmix); }
+.tag--alt { --tag: var(--accent-alt); }
+.tag--record { --tag: var(--accent-record); }
+.tag--producer { --tag: var(--accent-producer); }
+.tag--master { --tag: var(--accent-master); }
+@media (hover: hover) {
+  .tracklist__row:hover .tracklist__tags em,
+  .tracklist__row.is-touched .tracklist__tags em { color: var(--fg); border-left-color: var(--tag); }
 }
-
-.tracklist__row:hover .tag--addmix,
-.tracklist__row.is-touched .tag--addmix {
-  color: var(--accent-addmix);
-  border-color: var(--accent-addmix);
-}
-
-.tracklist__row:hover .tag--master,
-.tracklist__row.is-touched .tag--master {
-  color: var(--accent-master);
-  border-color: var(--accent-master);
-}
-
-.tracklist__row:hover .tag--record,
-.tracklist__row.is-touched .tag--record {
-  color: var(--accent-record);
-  border-color: var(--accent-record);
-}
-
-.tracklist__row:hover .tag--alt,
-.tracklist__row.is-touched .tag--alt {
-  color: var(--accent-alt);
-  border-color: var(--accent-alt);
-}
-
-/* Touch devices can't hover, so show each tag's accent color
-   permanently instead of gating it behind a hover state. Just the
-   outline/text color, no fill -- matches the rest of the site's
-   outlined-pill look instead of reading as a solid colored badge. */
 @media (hover: none) {
-  .tracklist__tags em.tag--mix {
-    color: var(--accent-mix);
-    border-color: var(--accent-mix);
-  }
-
-  .tracklist__tags em.tag--addmix {
-    color: var(--accent-addmix);
-    border-color: var(--accent-addmix);
-  }
-
-  .tracklist__tags em.tag--master {
-    color: var(--accent-master);
-    border-color: var(--accent-master);
-  }
-
-  .tracklist__tags em.tag--record {
-    color: var(--accent-record);
-    border-color: var(--accent-record);
-  }
-
-  .tracklist__tags em.tag--alt {
-    color: var(--accent-alt);
-    border-color: var(--accent-alt);
-  }
+  .tracklist__row.in-frame .tracklist__tags em { color: var(--fg); border-left-color: var(--tag); }
 }
 
 .tracklist__time {
@@ -1041,14 +999,15 @@ section {
 .latest__title { font-weight: 600; font-size: 17px; line-height: 1.25; }
 .latest__role {
   margin-top: 3px;
-  padding: 3px 9px;
-  border: 1px solid var(--accent-addmix);
-  border-radius: 999px;
+  padding: 1px 0 1px 8px;
+  border: 0;
+  border-left: 2px solid var(--accent-addmix);
+  border-radius: 0;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent-addmix);
+  color: var(--fg);
 }
 .latest__listen { display: none; }
 @media (hover: hover) {
@@ -1203,10 +1162,5 @@ body::after {
 @media (max-width: 720px) { .about__card .about__grid { gap: 28px; } }
 
 /* role tags: several long job titles can sit on one track, so let them wrap */
-.tracklist__tags { flex-wrap: wrap; }
-:root { --accent-producer: #ff85b8; }
-.tracklist__row:hover .tag--producer,
-.tracklist__row.is-touched .tag--producer { color: var(--accent-producer); border-color: var(--accent-producer); }
-@media (hover: none) {
-  .tracklist__tags em.tag--producer { color: var(--accent-producer); border-color: var(--accent-producer); }
-}
+.tracklist__tags { flex-wrap: wrap; gap: 10px 16px; }
+:root { --accent-producer: #c084fc; }
