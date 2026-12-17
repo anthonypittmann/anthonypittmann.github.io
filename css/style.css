@@ -1201,3 +1201,12 @@ body::after {
 /* even spacing inside the bubble */
 .about__card .about__bio { margin-top: 0; }
 @media (max-width: 720px) { .about__card .about__grid { gap: 28px; } }
+
+/* role tags: several long job titles can sit on one track, so let them wrap */
+.tracklist__tags { flex-wrap: wrap; }
+:root { --accent-producer: #ff85b8; }
+.tracklist__row:hover .tag--producer,
+.tracklist__row.is-touched .tag--producer { color: var(--accent-producer); border-color: var(--accent-producer); }
+@media (hover: none) {
+  .tracklist__tags em.tag--producer { color: var(--accent-producer); border-color: var(--accent-producer); }
+}
