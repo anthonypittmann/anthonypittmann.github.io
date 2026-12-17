@@ -1,0 +1,128 @@
+/* Track player. Monochrome, using the website's colours. */
+.ap-player {
+  --ap-fg: var(--fg, #f2f1ec);
+  --ap-bg: var(--bg, #111110);
+  --ap-dim: var(--fg-dim, #8c8c88);
+  --ap-rail: rgba(242, 241, 236, 0.16);
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  column-gap: 14px;
+  width: 100%;
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+.ap-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ap-fg);
+  color: var(--ap-bg);
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+.ap-button svg { width: 14px; height: 14px; fill: currentColor; }
+.ap-button .ap-icon-play { margin-left: 2px; } /* optical centring */
+.ap-button .ap-icon-pause,
+.ap-player.is-playing .ap-button .ap-icon-play { display: none; }
+.ap-player.is-playing .ap-button .ap-icon-pause { display: block; }
+@media (hover: hover) {
+  .ap-button:hover { transform: scale(1.06); }
+}
+.ap-button:active { transform: scale(0.94); }
+
+.ap-time {
+  min-width: 4ch;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ap-dim);
+  font-variant-numeric: tabular-nums;
+}
+.ap-total { text-align: right; }
+.ap-player.is-playing .ap-elapsed { color: var(--ap-fg); }
+
+/* Seek line. The dot appears while playing, hovering or using the keyboard. */
+.ap-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ap-seek::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--ap-fg) var(--ap-progress, 0%), var(--ap-rail) var(--ap-progress, 0%));
+}
+.ap-seek::-moz-range-track { height: 3px; border-radius: 3px; background: var(--ap-rail); }
+.ap-seek::-moz-range-progress { height: 3px; border-radius: 3px; background: var(--ap-fg); }
+.ap-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ap-fg);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.ap-seek::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--ap-fg); opacity: 0; }
+
+.ap-player.is-playing .ap-seek::-webkit-slider-thumb,
+.ap-seek:focus-visible::-webkit-slider-thumb,
+.ap-seek:active::-webkit-slider-thumb { opacity: 1; }
+.ap-player.is-playing .ap-seek::-moz-range-thumb { opacity: 1; }
+@media (hover: hover) {
+  .ap-seek:hover::-webkit-slider-thumb { opacity: 1; }
+  .ap-seek:hover::-moz-range-thumb { opacity: 1; }
+}
+
+.ap-button:focus-visible,
+.ap-seek:focus-visible { outline: 1px solid var(--ap-fg); outline-offset: 3px; }
+
+.ap-message {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--ap-dim);
+}
+.ap-message:empty { display: none; }
+
+/* Three grey bars beside the track number while that track plays. */
+.tracklist__num { white-space: nowrap; }
+.tracklist__row:has(.ap-player.is-playing) .tracklist__num::after {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-left: 8px;
+  vertical-align: -1px;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(#8c8c88, #8c8c88), linear-gradient(#8c8c88, #8c8c88), linear-gradient(#8c8c88, #8c8c88);
+  background-position: 0 100%, 50% 100%, 100% 100%;
+  background-size: 3px 60%, 3px 100%, 3px 40%;
+  animation: ap-bars 1.1s ease-in-out infinite;
+}
+@keyframes ap-bars {
+  0%, 100% { background-size: 3px 60%, 3px 100%, 3px 40%; }
+  25% { background-size: 3px 100%, 3px 50%, 3px 75%; }
+  50% { background-size: 3px 35%, 3px 80%, 3px 100%; }
+  75% { background-size: 3px 80%, 3px 35%, 3px 55%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tracklist__row:has(.ap-player.is-playing) .tracklist__num::after { animation: none; }
+}
+
+/* the player already shows the length */
+.tracklist__row:has(.ap-player) .tracklist__time { visibility: hidden; }
+@media (max-width: 720px) { .tracklist__row:has(.ap-player) .tracklist__time { display: none; } }

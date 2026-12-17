@@ -28,7 +28,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=55">
+<link rel="stylesheet" href="css/style.css?v=85">
+<link rel="stylesheet" href="css/player.css?v=1">
 </head>
 <body>
 
@@ -45,13 +46,27 @@
 
 <main>
 
-  <section id="top" class="hero">
+  <section id="top" class="hero has-glow">
+    <div class="hero__fx" aria-hidden="true">
+      <span class="fx-glow"></span>
+    </div>
     <p class="hero__eyebrow flow-words">Mixing &amp; Recording Engineer — Producer</p>
 
     <h1 class="hero__title">
       <span class="line-mask reveal"><span class="reveal-text">ANTHONY</span></span>
       <span class="line-mask reveal"><span class="reveal-text">PITTMAN</span></span>
     </h1>
+
+    <a class="latest reveal" href="#latest-track">
+      <span class="latest__art"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27371412b00ddd10dc981604df3" alt="" width="640" height="640"></span>
+      <span class="latest__info">
+        <span class="latest__label">Latest work</span>
+        <span class="latest__title">The Precipice (Writer's Cut)</span>
+        <span class="latest__artist">The New Mary Jane</span>
+        <span class="latest__role">Additional Mix Engineer</span>
+        <span class="latest__listen">Listen <i>↓</i></span>
+      </span>
+    </a>
 
     <div class="hero__base reveal">
       <span class="hero__scroll">Scroll <i>↓</i></span>
@@ -60,13 +75,14 @@
 
   <section id="work" class="work">
     <div class="section-head reveal">
+      <span class="section-head__channel">CH 01</span>
       <h2 class="line-mask reveal"><span class="reveal-text">Selected Work</span></h2>
-      <span class="section-head__count">(09)</span>
+      <span class="section-head__count">(03)</span>
     </div>
 
     <div class="work__body">
       <ol class="tracklist">
-        <li class="tracklist__row reveal" data-cover="1">
+        <li class="tracklist__row reveal" id="latest-track" data-cover="1">
           <span class="tracklist__cover" aria-hidden="true"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0271412b00ddd10dc981604df3" alt="The Precipice (Writer's Cut) artwork" loading="lazy"></span>
           <span class="tracklist__num">01</span>
           <span class="tracklist__title">The Precipice (Writer's Cut)</span>
@@ -87,106 +103,12 @@
         <li class="tracklist__row reveal" data-cover="3">
           <span class="tracklist__cover" aria-hidden="true"><span>03</span></span>
           <span class="tracklist__num">03</span>
-          <span class="tracklist__title">Project Title Two</span>
-          <span class="tracklist__artist">Artist Name</span>
-          <span class="tracklist__tags"><em class="tag--mix">Mix</em><em class="tag--master">Master</em></span>
-          <span class="tracklist__time">2:58</span>
-          <div class="tracklist__player">
-            <button class="tracklist__play" type="button" aria-label="Play Project Title Two" data-audio="assets/audio/placeholder.wav">
-              <svg class="icon-play" viewBox="0 -960 960 960" aria-hidden="true"><path d="M340-238.39v-487.68l383.07 243.84L340-238.39Z"/></svg>
-              <svg class="icon-pause" viewBox="0 -960 960 960" aria-hidden="true"><path d="M533.85-220v-520H740v520H533.85ZM220-220v-520h206.54v520H220Z"/></svg>
-            </button>
-            <div class="tracklist__waveform"></div>
-          </div>
-        </li>
-        <li class="tracklist__row reveal" data-cover="4">
-          <span class="tracklist__cover" aria-hidden="true"><span>04</span></span>
-          <span class="tracklist__num">04</span>
-          <span class="tracklist__title">Project Title Three</span>
-          <span class="tracklist__artist">Artist Name</span>
-          <span class="tracklist__tags"><em class="tag--record">Record</em></span>
-          <span class="tracklist__time">4:11</span>
-          <div class="tracklist__player">
-            <button class="tracklist__play" type="button" aria-label="Play Project Title Three" data-audio="assets/audio/placeholder.wav">
-              <svg class="icon-play" viewBox="0 -960 960 960" aria-hidden="true"><path d="M340-238.39v-487.68l383.07 243.84L340-238.39Z"/></svg>
-              <svg class="icon-pause" viewBox="0 -960 960 960" aria-hidden="true"><path d="M533.85-220v-520H740v520H533.85ZM220-220v-520h206.54v520H220Z"/></svg>
-            </button>
-            <div class="tracklist__waveform"></div>
-          </div>
-        </li>
-        <li class="tracklist__row reveal" data-cover="5">
-          <span class="tracklist__cover" aria-hidden="true"><span>05</span></span>
-          <span class="tracklist__num">05</span>
-          <span class="tracklist__title">Project Title Four</span>
-          <span class="tracklist__artist">Artist Name</span>
-          <span class="tracklist__tags"><em class="tag--mix">Mix</em><em class="tag--master">Master</em></span>
-          <span class="tracklist__time">3:47</span>
-          <div class="tracklist__player">
-            <button class="tracklist__play" type="button" aria-label="Play Project Title Four" data-audio="assets/audio/placeholder.wav">
-              <svg class="icon-play" viewBox="0 -960 960 960" aria-hidden="true"><path d="M340-238.39v-487.68l383.07 243.84L340-238.39Z"/></svg>
-              <svg class="icon-pause" viewBox="0 -960 960 960" aria-hidden="true"><path d="M533.85-220v-520H740v520H533.85ZM220-220v-520h206.54v520H220Z"/></svg>
-            </button>
-            <div class="tracklist__waveform"></div>
-          </div>
-        </li>
-        <li class="tracklist__row reveal" data-cover="6">
-          <span class="tracklist__cover" aria-hidden="true"><span>06</span></span>
-          <span class="tracklist__num">06</span>
-          <span class="tracklist__title">Project Title Five</span>
-          <span class="tracklist__artist">Artist Name</span>
+          <span class="tracklist__title">Test Track</span>
+          <span class="tracklist__artist">Sample audio</span>
           <span class="tracklist__tags"><em class="tag--mix">Mix</em></span>
-          <span class="tracklist__time">2:36</span>
+          <span class="tracklist__time">0:12</span>
           <div class="tracklist__player">
-            <button class="tracklist__play" type="button" aria-label="Play Project Title Five" data-audio="assets/audio/placeholder.wav">
-              <svg class="icon-play" viewBox="0 -960 960 960" aria-hidden="true"><path d="M340-238.39v-487.68l383.07 243.84L340-238.39Z"/></svg>
-              <svg class="icon-pause" viewBox="0 -960 960 960" aria-hidden="true"><path d="M533.85-220v-520H740v520H533.85ZM220-220v-520h206.54v520H220Z"/></svg>
-            </button>
-            <div class="tracklist__waveform"></div>
-          </div>
-        </li>
-        <li class="tracklist__row reveal" data-cover="7">
-          <span class="tracklist__cover" aria-hidden="true"><span>07</span></span>
-          <span class="tracklist__num">07</span>
-          <span class="tracklist__title">Project Title Six</span>
-          <span class="tracklist__artist">Artist Name</span>
-          <span class="tracklist__tags"><em class="tag--record">Record</em><em class="tag--mix">Mix</em></span>
-          <span class="tracklist__time">5:02</span>
-          <div class="tracklist__player">
-            <button class="tracklist__play" type="button" aria-label="Play Project Title Six" data-audio="assets/audio/placeholder.wav">
-              <svg class="icon-play" viewBox="0 -960 960 960" aria-hidden="true"><path d="M340-238.39v-487.68l383.07 243.84L340-238.39Z"/></svg>
-              <svg class="icon-pause" viewBox="0 -960 960 960" aria-hidden="true"><path d="M533.85-220v-520H740v520H533.85ZM220-220v-520h206.54v520H220Z"/></svg>
-            </button>
-            <div class="tracklist__waveform"></div>
-          </div>
-        </li>
-        <li class="tracklist__row reveal" data-cover="8">
-          <span class="tracklist__cover" aria-hidden="true"><span>08</span></span>
-          <span class="tracklist__num">08</span>
-          <span class="tracklist__title">Project Title Seven</span>
-          <span class="tracklist__artist">Artist Name</span>
-          <span class="tracklist__tags"><em class="tag--mix">Mix</em><em class="tag--master">Master</em></span>
-          <span class="tracklist__time">3:15</span>
-          <div class="tracklist__player">
-            <button class="tracklist__play" type="button" aria-label="Play Project Title Seven" data-audio="assets/audio/placeholder.wav">
-              <svg class="icon-play" viewBox="0 -960 960 960" aria-hidden="true"><path d="M340-238.39v-487.68l383.07 243.84L340-238.39Z"/></svg>
-              <svg class="icon-pause" viewBox="0 -960 960 960" aria-hidden="true"><path d="M533.85-220v-520H740v520H533.85ZM220-220v-520h206.54v520H220Z"/></svg>
-            </button>
-            <div class="tracklist__waveform"></div>
-          </div>
-        </li>
-        <li class="tracklist__row reveal" data-cover="9">
-          <span class="tracklist__cover" aria-hidden="true"><span>09</span></span>
-          <span class="tracklist__num">09</span>
-          <span class="tracklist__title">Project Title Eight</span>
-          <span class="tracklist__artist">Artist Name</span>
-          <span class="tracklist__tags"><em class="tag--master">Master</em></span>
-          <span class="tracklist__time">4:29</span>
-          <div class="tracklist__player">
-            <button class="tracklist__play" type="button" aria-label="Play Project Title Eight" data-audio="assets/audio/placeholder.wav">
-              <svg class="icon-play" viewBox="0 -960 960 960" aria-hidden="true"><path d="M340-238.39v-487.68l383.07 243.84L340-238.39Z"/></svg>
-              <svg class="icon-pause" viewBox="0 -960 960 960" aria-hidden="true"><path d="M533.85-220v-520H740v520H533.85ZM220-220v-520h206.54v520H220Z"/></svg>
-            </button>
-            <div class="tracklist__waveform"></div>
+            <div class="ap-player" data-src="assets/audio/placeholder.wav" data-title="Test Track" data-artist="Sample audio" data-duration="12"></div>
           </div>
         </li>
       </ol>
@@ -195,57 +117,55 @@
         <div class="work__preview-item" data-cover="1"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0271412b00ddd10dc981604df3" alt="The Precipice (Writer's Cut) artwork" loading="lazy"></div>
         <div class="work__preview-item" data-cover="2"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27331ba103bd535b0fa8a6238da" alt="Overdose single artwork" loading="lazy"></div>
         <div class="work__preview-item" data-cover="3"><span>03</span></div>
-        <div class="work__preview-item" data-cover="4"><span>04</span></div>
-        <div class="work__preview-item" data-cover="5"><span>05</span></div>
-        <div class="work__preview-item" data-cover="6"><span>06</span></div>
-        <div class="work__preview-item" data-cover="7"><span>07</span></div>
-        <div class="work__preview-item" data-cover="8"><span>08</span></div>
-        <div class="work__preview-item" data-cover="9"><span>09</span></div>
       </div>
     </div>
   </section>
 
   <section id="about" class="about">
     <div class="section-head reveal">
+      <span class="section-head__channel">CH 02</span>
       <h2 class="line-mask reveal"><span class="reveal-text">About</span></h2>
     </div>
 
-    <div class="about__grid">
-      <p class="about__bio flow-words">
-        Anthony Pittman is a mix engineer, recording engineer, and producer
-        based in Saskatoon, Saskatchewan. He is completing his degree in
-        Music Production at Berklee College of Music. Mixing is his primary
-        focus, and his background in recording and production informs how
-        he approaches a mix from the session file forward. He works with
-        artists across genres and takes on projects both locally and
-        remotely.
-      </p>
-
-      <ul class="about__specialties reveal">
-        <li>
-          <span class="about__specialties-num">01</span>
-          <span>Mixing</span>
-        </li>
-        <li>
-          <span class="about__specialties-num">02</span>
-          <span>Recording &amp; Engineering</span>
-        </li>
-        <li>
-          <span class="about__specialties-num">03</span>
-          <span>Producing</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="about__facts reveal">
-      <span>Based in Saskatoon, SK</span>
-      <span>Available for remote sessions</span>
-      <span>Open to new projects</span>
+    <div class="about__card">
+      <div class="about__grid">
+        <p class="about__bio flow-words">
+          Anthony Pittman is a mix engineer, recording engineer, and producer
+          based in Saskatoon, Saskatchewan. He is completing his degree in
+          Music Production at Berklee College of Music. Mixing is his primary
+          focus, and his background in recording and production informs how
+          he approaches a mix from the session file forward. He works with
+          artists across genres and takes on projects both locally and
+          remotely.
+        </p>
+  
+        <ul class="about__specialties reveal">
+          <li>
+            <span class="about__specialties-num">01</span>
+            <span>Mixing</span>
+          </li>
+          <li>
+            <span class="about__specialties-num">02</span>
+            <span>Recording &amp; Engineering</span>
+          </li>
+          <li>
+            <span class="about__specialties-num">03</span>
+            <span>Producing</span>
+          </li>
+        </ul>
+      </div>
+  
+      <div class="about__facts reveal">
+        <span>Based in Saskatoon, SK</span>
+        <span>Available for remote sessions</span>
+        <span class="status-open">Open to new projects</span>
+      </div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="section-head reveal">
+      <span class="section-head__channel">CH 03</span>
       <h2 class="line-mask reveal"><span class="reveal-text">Contact</span></h2>
     </div>
 
@@ -254,12 +174,12 @@
     </a>
 
     <div class="contact__grid reveal">
-      <a href="https://www.instagram.com/anthonypittmann/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://www.instagram.com/anthonypittmann/" target="_blank" rel="noopener" class="link-sweep">Instagram ↗</a>
     </div>
   </section>
 
   <footer class="footer">
-    <span>© 2026 Anthony Pittman</span>
+    <span>© 2026 Anthony Pittman<span class="footer__time"></span></span>
     <span class="footer__badge">
       <span class="footer__badge-mark">
         <img src="https://cansumer.ca/wp-content/uploads/2022/11/Owned-and-Operated-in-Canada-English.png" alt="" width="150" height="150" loading="lazy">
@@ -271,9 +191,7 @@
 
 </main>
 
-<script src="https://unpkg.com/wavesurfer.js@7.12.11/dist/wavesurfer.min.js"
-        integrity="sha384-/hGZ09DTzy58WSxlOaPrKWXJHORMoVGciz+K+o2Mz1Jo0t41ggareUpc6e8XLqZh"
-        crossorigin="anonymous"></script>
-<script src="js/main.js?v=52"></script>
+<script src="js/player.js?v=1"></script>
+<script src="js/main.js?v=65"></script>
 </body>
 </html>

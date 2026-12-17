@@ -861,3 +861,343 @@ section {
     text-align: center;
   }
 }
+
+/* breathing room: the highlight reaches past the content on each side,
+   without moving anything */
+.tracklist__row { --pad: 20px; }
+@media (max-width: 480px) { .tracklist__row { --pad: 16px; } }
+.tracklist__row::after { left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad)); }
+
+/* iPhone treats a tap as a lingering hover: only the row in view gets the line */
+@media (hover: none) {
+  .tracklist__row:hover:not(.in-frame)::after { transform: scaleX(0); }
+}
+
+/* mixing-console labels above each section heading */
+.section-head { flex-wrap: wrap; row-gap: 14px; }
+.section-head__channel {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--fg-dim);
+}
+.section-head__channel::before { content: ""; width: 24px; height: 1px; background: var(--fg-dim); }
+
+/* "Open to new projects" light */
+.status-open::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #3ed6a6;
+  vertical-align: 1px;
+  animation: status-pulse 2.4s ease-out infinite;
+}
+@keyframes status-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(62, 214, 166, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(62, 214, 166, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .status-open::before { animation: none; } }
+
+/* menu underline for the section you're in */
+.nav__links a { position: relative; }
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.nav__links a.is-current { opacity: 1; }
+.nav__links a.is-current::after { transform: scaleX(1); }
+
+/* Instagram and Copy email: same sweeping line as the email address */
+.copy-email {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.link-sweep { position: relative; padding-bottom: 6px !important; }
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+@media (hover: hover) {
+  .link-sweep:hover { opacity: 1; }
+  .link-sweep:hover::after { transform: scaleX(1); }
+}
+.link-sweep:focus-visible::after { transform: scaleX(1); }
+@media (hover: none) { .link-sweep.in-frame::after { transform: scaleX(1); } }
+
+.footer__time { display: block; margin-top: 6px; }
+
+/* mid-narrow windows: stack the footer before it starts wrapping */
+@media (max-width: 760px) {
+  .footer { flex-direction: column; gap: 20px; text-align: center; }
+}
+
+/* phones: keep the whole email on one line */
+@media (max-width: 480px) {
+  .contact__email { font-size: 7.4vw; }
+}
+
+.footer__time { font-variant-numeric: tabular-nums; }
+.footer__colon { animation: colon-pulse 1s ease-in-out infinite; }
+@keyframes colon-pulse { 50% { opacity: 0.15; } }
+@media (prefers-reduced-motion: reduce) { .footer__colon { animation: none; } }
+
+/* Tracks pop out: a raised card fades and grows in behind the row, and the
+   row's contents lift with it. */
+.tracklist__row:hover,
+.tracklist__row.is-touched { background: none; }
+.tracklist__row::before {
+  content: "";
+  position: absolute;
+  inset: 7px calc(-1 * var(--pad));
+  z-index: -1;
+  border-radius: 14px;
+  background: #1b1b19;
+  border: 1px solid rgba(242, 241, 236, 0.09);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: scale(0.975);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.tracklist__row > * {
+  transition: translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), color 0.25s ease;
+}
+.tracklist__row.is-touched::before { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .tracklist__row:hover::before { opacity: 1; transform: none; translate: 0 -3px; }
+  .tracklist__row:hover > * { translate: 0 -3px; }
+}
+@media (hover: none) {
+  .tracklist__row.in-frame::before { opacity: 1; transform: none; }
+}
+/* once a row has slid into place, drop its entrance delay so hover is instant */
+.tracklist__row.in-view.is-revealed { transition: opacity 0.25s ease; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .tracklist__row::before, .tracklist__row > * { transition: opacity 0.2s ease; transform: none; translate: none !important; }
+}
+/* phones: the in-view card is lighter than the page, so tint the Spotify player to match */
+@media (hover: none) {
+  .tracklist__row.in-frame .spotify-embed iframe { filter: contrast(1.052); }
+}
+
+/* "Latest work" card in the hero, standing in for a photo */
+.latest {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 12px;
+  max-width: 460px;
+  border: 1px solid rgba(242, 241, 236, 0.09);
+  border-radius: 16px;
+  background: #1b1b19;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.latest.in-view {
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), border-color 0.3s ease;
+}
+.latest__art { display: block; aspect-ratio: 1; border-radius: 8px; overflow: hidden; }
+.latest__art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.latest__info { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.latest__label, .latest__artist, .latest__listen {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.latest__title { font-weight: 600; font-size: 17px; line-height: 1.25; }
+.latest__role {
+  margin-top: 3px;
+  padding: 3px 9px;
+  border: 1px solid var(--accent-addmix);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-addmix);
+}
+.latest__listen { display: none; }
+@media (hover: hover) {
+  .latest:hover { translate: 0 -4px; border-color: rgba(242, 241, 236, 0.22); }
+  .latest:hover .latest__art img { transform: scale(1.05); }
+  .latest:hover .latest__listen { color: var(--fg); }
+}
+
+/* wide screens: a tall card to the right of the name, bottoms lined up */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .latest {
+    position: absolute;
+    right: 40px;
+    bottom: 132px;
+    display: block;
+    width: min(320px, 38vh);
+    margin: 0;
+  }
+  .latest__info { padding: 14px 4px 4px; }
+  .latest__listen { display: block; margin-top: 10px; }
+}
+
+/* phones: scrolling does what hovering does on a computer. The track in the
+   middle of the screen pops and lifts while the others dim. */
+@media (hover: none) {
+  .tracklist__row.in-frame::before { translate: 0 -3px; }
+  .tracklist__row.in-frame > * { translate: 0 -3px; }
+  .tracklist:has(.in-frame) .tracklist__row.in-view:not(.in-frame):not(:has(.is-playing)) {
+    opacity: 0.65 !important; /* softer than the mouse version, stays readable */
+  }
+  /* a tapped or playing track doesn't keep a second card once you scroll on */
+  .tracklist__row.is-touched:not(.in-frame)::before { opacity: 0; transform: scale(0.975); }
+  .tracklist__row:not(.in-frame) .spotify-embed iframe { filter: contrast(1.145); }
+}
+
+/* phones: the hero card pops as it scrolls toward the middle, like a hover,
+   and everything tappable reacts while pressed, like a click */
+@media (hover: none) {
+  .latest.in-frame { translate: 0 -4px; border-color: rgba(242, 241, 236, 0.22); }
+  .latest.in-frame .latest__art img { transform: scale(1.05); }
+  .latest, .nav__mark, .nav__links a, .footer a, .contact__email, .link-sweep { -webkit-tap-highlight-color: transparent; }
+  .latest.in-view:active { scale: 0.97; }
+  .nav__mark:active, .nav__links a:active, .footer a:active, .contact__email:active, .link-sweep:active { opacity: 0.5; }
+}
+.latest.in-view {
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), scale 0.15s ease, border-color 0.3s ease;
+}
+
+/* a little more air in the name: between the two lines and between letters */
+.hero__title { line-height: 1.02; letter-spacing: 0.012em; }
+
+/* ---------- hero atmosphere (trial) ---------- */
+html, body { overflow-x: clip; }
+.hero__fx {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* fade out before the next section so there is no hard edge */
+  -webkit-mask-image: linear-gradient(#000 65%, transparent);
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+.hero__fx span { position: absolute; opacity: 0; transition: opacity 0.6s ease; }
+
+.fx-glow {
+  width: 1100px;
+  height: 1100px;
+  left: calc(38% - 550px);
+  top: calc(55% - 550px);
+  background: radial-gradient(closest-side, rgba(242, 241, 236, 0.085), rgba(242, 241, 236, 0.03) 45%, transparent);
+  translate: var(--gx, 0px) var(--gy, 0px);
+}
+.hero__fx .fx-glow { transition: opacity 0.6s ease, translate 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.has-glow .hero__fx .fx-glow { opacity: 1; }
+
+
+/* menu links sweep their underline like Instagram: on hover, or while tapped */
+.nav__links a::after { transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1); }
+@media (hover: hover) { .nav__links a:hover::after { transform: scaleX(1); } }
+.nav__links a:active::after, .nav__links a:focus-visible::after { transform: scaleX(1); }
+
+/* ---------- section definition (trial) ---------- */
+/* one layer of film grain over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.045;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* full-width glow behind Contact */
+.contact::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  z-index: -1;
+  pointer-events: none;
+}
+.contact::before {
+  background: radial-gradient(ellipse 60% 55% at 35% 58%, rgba(242, 241, 236, 0.085), rgba(242, 241, 236, 0.028) 50%, transparent 100%);
+}
+
+/* newer iPhones show the page behind the clock, so a slid-away menu still
+   peeked through there: fade it out as it slides */
+.nav { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }
+.nav.nav--hidden { opacity: 0; pointer-events: none; }
+
+/* About sits in a bubble that pops like the tracks do */
+.about__card {
+  margin: 0 -20px;
+  padding: 48px 40px 40px;
+  border: 1px solid rgba(242, 241, 236, 0.07);
+  border-radius: 14px;
+  background: #151513;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), background-color 0.3s ease,
+    border-color 0.3s ease, box-shadow 0.45s ease;
+}
+.about__card .about__facts { margin-top: 48px; }
+@media (hover: hover) {
+  .about__card:hover {
+    translate: 0 -4px;
+    background: #1b1b19;
+    border-color: rgba(242, 241, 236, 0.12);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.6);
+  }
+}
+@media (hover: none) {
+  .about__card.in-frame {
+    translate: 0 -4px;
+    background: #1b1b19;
+    border-color: rgba(242, 241, 236, 0.12);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.6);
+  }
+}
+@media (max-width: 720px) {
+  .about__card { margin: 0 -10px; padding: 28px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .about__card { translate: none !important; } }
+/* even spacing inside the bubble */
+.about__card .about__bio { margin-top: 0; }
+@media (max-width: 720px) { .about__card .about__grid { gap: 28px; } }

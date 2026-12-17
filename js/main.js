@@ -202,89 +202,10 @@ document.querySelectorAll(".tracklist__player[data-spotify-track]").forEach((pla
   player.appendChild(wrap);
 });
 
-let activeWavesurfer = null;
-
-function pauseOthers(current) {
-  if (activeWavesurfer && activeWavesurfer !== current) {
-    activeWavesurfer.pause();
-  }
-  activeWavesurfer = current;
-}
-
-// Waveforms are created eagerly (rather than lazily on first play) so the
-// list reads as a proper track list right away. That's fine while every
-// row shares one small placeholder file -- if these get swapped for real,
-// individually-sized audio files, switch this to lazy-create-on-first-play
-// (or an IntersectionObserver) so 8 real tracks don't all download at once.
-// Rows using the Spotify embed (data-spotify-track, handled above) are
-// skipped here since they have no .tracklist__play button to wire up.
-const accentWaveform = getComputedStyle(document.documentElement)
-  .getPropertyValue("--accent-waveform")
-  .trim();
-
-document.querySelectorAll(".tracklist__player:not([data-spotify-track]) .tracklist__play").forEach((button) => {
-  const row = button.closest(".tracklist__row");
-  const player = button.parentElement;
-  const waveformEl = player.querySelector(".tracklist__waveform");
-  const timeEl = row.querySelector(".tracklist__time");
-
-  const wavesurfer = WaveSurfer.create({
-    container: waveformEl,
-    waveColor: "#f2f1ec",
-    progressColor: accentWaveform,
-    cursorColor: accentWaveform,
-    cursorWidth: 2,
-    barWidth: 2,
-    barGap: 1,
-    barRadius: 4,
-    height: 44,
-    normalize: true,
-    interact: true,
-    hideScrollbar: true,
-  });
-  wavesurfer.load(button.dataset.audio);
-
-  // Show the audio file's real length once it's loaded, instead of the
-  // placeholder duration text. Once playback starts (or the user jumps
-  // around by clicking/dragging the waveform), the same element switches
-  // to tracking the current playhead position, and resets back to the
-  // full duration when the track ends.
-  wavesurfer.on("ready", () => {
-    timeEl.textContent = formatTime(wavesurfer.getDuration());
-  });
-
-  wavesurfer.on("timeupdate", (currentTime) => {
-    timeEl.textContent = formatTime(currentTime);
-  });
-
-  wavesurfer.on("play", () => button.classList.add("is-playing"));
-  wavesurfer.on("pause", () => button.classList.remove("is-playing"));
-  wavesurfer.on("finish", () => {
-    button.classList.remove("is-playing");
-    timeEl.textContent = formatTime(wavesurfer.getDuration());
-  });
-
-  // Clicking/dragging on the waveform itself also starts playback,
-  // not just the button.
-  wavesurfer.on("interaction", () => {
-    timeEl.textContent = formatTime(wavesurfer.getCurrentTime());
-    if (!wavesurfer.isPlaying()) {
-      pauseOthers(wavesurfer);
-      wavesurfer.play();
-    }
-  });
-
-  button.addEventListener("click", (e) => {
-    e.stopPropagation();
-    selectRow(row);
-
-    if (wavesurfer.isPlaying()) {
-      wavesurfer.pause();
-    } else {
-      pauseOthers(wavesurfer);
-      wavesurfer.play();
-    }
-  });
+// Playing a track selects its row, like hovering does.
+document.addEventListener("ap:play", (event) => {
+  const row = event.target.closest(".tracklist__row");
+  if (row) selectRow(row);
 });
 
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -298,3 +219,138 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     window.scrollTo({ top, behavior: "smooth" });
   });
 });
+
+// Underline the menu item for the section you're in.
+const navSections = [...document.querySelectorAll('.nav__links a[href^="#"]')]
+  .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+  .filter((item) => item.section);
+const sweepLinks = document.querySelectorAll(".link-sweep");
+
+function updateScrollMarks() {
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  let current = null;
+  navSections.forEach((item) => {
+    if (item.section.getBoundingClientRect().top <= window.innerHeight * 0.4) current = item;
+  });
+  if (atBottom) current = navSections[navSections.length - 1];
+  navSections.forEach((item) => item.link.classList.toggle("is-current", item === current));
+
+  // Phones have no hover: draw the line once the link is comfortably on screen.
+  sweepLinks.forEach((link) => {
+    const rect = link.getBoundingClientRect();
+    link.classList.toggle("in-frame", rect.top < window.innerHeight * 0.9 && rect.bottom > 0);
+  });
+}
+window.addEventListener("scroll", () => requestAnimationFrame(updateScrollMarks), { passive: true });
+updateScrollMarks();
+
+// Clicking the email address copies it instead of opening a mail app.
+document.querySelectorAll(".contact__email").forEach((link) => {
+  const text = link.querySelector(".reveal-text");
+  const address = link.getAttribute("href").replace("mailto:", "");
+  let reset;
+  text.setAttribute("aria-live", "polite");
+  link.addEventListener("click", async (event) => {
+    event.preventDefault();
+    try {
+      await navigator.clipboard.writeText(address);
+    } catch {
+      window.location.href = link.href; // copying is blocked: fall back to email
+      return;
+    }
+    // hold the width so the underline doesn't jump while the word is short
+    link.style.minWidth = `${link.offsetWidth}px`;
+    text.textContent = "Copied \u2713";
+    clearTimeout(reset);
+    reset = setTimeout(() => {
+      text.textContent = address;
+      link.style.minWidth = "";
+    }, 1800);
+  });
+});
+
+// Live Saskatoon clock. Saskatchewan stays on the same time all year.
+const clockEl = document.querySelector(".footer__time");
+if (clockEl) {
+  const format = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Regina", hour: "numeric", minute: "2-digit" });
+  let shown = "";
+  const tick = () => {
+    const now = format.format(new Date());
+    if (now !== shown) {
+      shown = now;
+      const [hours, rest] = now.split(":");
+      clockEl.innerHTML = `Saskatoon ${hours}<span class="footer__colon">:</span>${rest}`;
+    }
+    // wake just after the next whole second, so the minute flips on time
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 20);
+  };
+  tick();
+}
+
+// Rows slide in one after another; after that, hovering shouldn't inherit the delay.
+document.querySelectorAll(".tracklist__row").forEach((row) => {
+  row.addEventListener("transitionend", (event) => {
+    if (event.target === row && event.propertyName === "transform") row.classList.add("is-revealed");
+  });
+});
+
+// The hero card glides down to that track in the list.
+const latestCard = document.querySelector(".latest");
+if (latestCard) {
+  latestCard.addEventListener("click", (event) => {
+    const row = document.querySelector(latestCard.getAttribute("href"));
+    if (!row) return;
+    event.preventDefault();
+    row.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (window.matchMedia("(hover: hover)").matches) {
+      document.querySelectorAll(".tracklist__row").forEach((r) => r.classList.toggle("is-touched", r === row));
+    }
+  });
+}
+
+// Phones: lift the hero card once it scrolls toward the middle of the screen.
+const heroCard = document.querySelector(".latest");
+if (heroCard && !window.matchMedia("(hover: hover)").matches) {
+  const update = () => {
+    const rect = heroCard.getBoundingClientRect();
+    const middle = rect.top + rect.height / 2;
+    heroCard.classList.toggle("in-frame", middle > window.innerHeight * 0.2 && middle < window.innerHeight * 0.68);
+  };
+  window.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  update();
+}
+// iOS only shows pressed (:active) styles when a touch listener exists.
+document.addEventListener("touchstart", () => {}, { passive: true });
+
+// Hero atmosphere: the glow follows the mouse, or drifts with scrolling on phones.
+const heroEl = document.querySelector(".hero");
+const glow = document.querySelector(".fx-glow");
+if (heroEl && glow) {
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const move = (x, y) => {
+    glow.style.setProperty("--gx", `${x}px`);
+    glow.style.setProperty("--gy", `${y}px`);
+  };
+  if (!still && window.matchMedia("(hover: hover)").matches) {
+    heroEl.addEventListener("mousemove", (e) => {
+      move((e.clientX - window.innerWidth * 0.38) * 0.45, (e.clientY - window.innerHeight * 0.55) * 0.45);
+    });
+    heroEl.addEventListener("mouseleave", () => move(0, 0));
+  } else if (!still) {
+    window.addEventListener("scroll", () => requestAnimationFrame(() => {
+      const y = Math.min(window.scrollY, window.innerHeight);
+      move(y * 0.35, y * 0.2);
+    }), { passive: true });
+  }
+}
+
+// Phones: the About bubble pops while it is in the middle of the screen.
+const aboutCard = document.querySelector(".about__card");
+if (aboutCard && !window.matchMedia("(hover: hover)").matches) {
+  const update = () => {
+    const rect = aboutCard.getBoundingClientRect();
+    aboutCard.classList.toggle("in-frame", rect.top < window.innerHeight * 0.55 && rect.bottom > window.innerHeight * 0.45);
+  };
+  window.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  update();
+}
