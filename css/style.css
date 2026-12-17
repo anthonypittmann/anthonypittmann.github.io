@@ -11,6 +11,7 @@
   --accent-master: #ffb84d;
   --accent-record: #ff5c5c;
   --accent-alt: #c084fc;
+  --accent-addmix: #3ed6a6;
   --accent-waveform: #4d9bff;
 
   --content-max: 1600px;
@@ -412,6 +413,12 @@ section {
   border-color: var(--accent-mix);
 }
 
+.tracklist__row:hover .tag--addmix,
+.tracklist__row.is-touched .tag--addmix {
+  color: var(--accent-addmix);
+  border-color: var(--accent-addmix);
+}
+
 .tracklist__row:hover .tag--master,
 .tracklist__row.is-touched .tag--master {
   color: var(--accent-master);
@@ -438,6 +445,11 @@ section {
   .tracklist__tags em.tag--mix {
     color: var(--accent-mix);
     border-color: var(--accent-mix);
+  }
+
+  .tracklist__tags em.tag--addmix {
+    color: var(--accent-addmix);
+    border-color: var(--accent-addmix);
   }
 
   .tracklist__tags em.tag--master {
