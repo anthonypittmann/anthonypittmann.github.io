@@ -1121,3 +1121,13 @@ html, body { overflow-x: clip; }
 /* role tags: several long job titles can sit on one track, so let them wrap */
 .tracklist__tags { flex-wrap: wrap; gap: 10px 16px; }
 :root { --accent-producer: #c084fc; }
+
+/* Phones: tighter menu so the name and all four links fit on one line. */
+@media (max-width: 480px) {
+  .nav__mark { white-space: nowrap; }
+  .nav__links { gap: 10px; }
+  .nav__links a { letter-spacing: 0.06em; white-space: nowrap; }
+}
+@media (max-width: 370px) {
+  .nav__links { gap: 8px; }
+}

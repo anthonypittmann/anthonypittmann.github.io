@@ -59,7 +59,6 @@ window.addEventListener(
   { passive: true }
 );
 
-const previewItems = document.querySelectorAll(".work__preview-item");
 const tracklistRows = document.querySelectorAll(".tracklist__row");
 
 // Selecting a row (by hover on desktop, or tap on mobile) highlights it,
@@ -67,18 +66,21 @@ const tracklistRows = document.querySelectorAll(".tracklist__row");
 // in place once the pointer leaves, showing whichever track was selected
 // last, rather than reverting the moment you stop hovering.
 function selectRow(row) {
-  tracklistRows.forEach((r) => r.classList.remove("is-touched"));
+  // Each section (Work, Productions) has its own list and its own cover,
+  // so only touch the rows and cover inside the section this row is in.
+  const section = row.closest(".work") || document;
+  section.querySelectorAll(".tracklist__row").forEach((r) => r.classList.remove("is-touched"));
   row.classList.add("is-touched");
 
-  const item = document.querySelector(
+  const item = section.querySelector(
     `.work__preview-item[data-cover="${row.dataset.cover}"]`
   );
   if (item) {
-    previewItems.forEach((el) => el.classList.remove("is-active"));
+    section.querySelectorAll(".work__preview-item").forEach((el) => el.classList.remove("is-active"));
     item.classList.add("is-active");
-    document.querySelector(".work__preview-title").textContent =
+    section.querySelector(".work__preview-title").textContent =
       row.querySelector(".tracklist__title").textContent;
-    document.querySelector(".work__preview-artist").textContent =
+    section.querySelector(".work__preview-artist").textContent =
       row.querySelector(".tracklist__artist").textContent;
   }
 }
