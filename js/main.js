@@ -105,6 +105,32 @@ tracklistRows.forEach((row, i) => {
   }
 });
 
+// Desktop: the cover only shows while a song is hovered, one at a time.
+// It sits at the top of its section and sticks while you scroll through it.
+// Hovering a song drops that section's cover down (and folds the other one
+// up); moving off the songs folds it away. The short delay stops it
+// flickering closed while the mouse crosses the gap between two songs.
+if (hasHover) {
+  let closeTimer = null;
+  const openPreview = (preview) => {
+    clearTimeout(closeTimer);
+    document.querySelectorAll(".work__preview.is-open").forEach((p) => {
+      if (p !== preview) p.classList.remove("is-open");
+    });
+    if (preview) preview.classList.add("is-open");
+  };
+
+  document.querySelectorAll(".tracklist__row").forEach((row) => {
+    row.addEventListener("mouseenter", () => {
+      openPreview(row.closest(".work__body").querySelector(".work__preview"));
+    });
+    row.addEventListener("mouseleave", () => {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => openPreview(null), 150);
+    });
+  });
+}
+
 // Touch devices have no :hover, so the divider line there (v39 made it
 // hover-only on desktop) instead tracks whichever row is currently
 // centered in the viewport, continuously updating as the user scrolls.
