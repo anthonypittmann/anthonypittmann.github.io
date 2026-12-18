@@ -68,6 +68,7 @@ h1, h2 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: var(--bg);
+  border-bottom: 1px solid var(--line);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -949,7 +950,7 @@ section {
   border-radius: 14px;
   background: #1f1f1d;
   border: 1px solid rgba(242, 241, 236, 0.09);
-  box-shadow: 0 20px 24px -16px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   opacity: 0;
   transform: scale(0.975);
   pointer-events: none;
@@ -988,7 +989,7 @@ section {
   border: 1px solid rgba(242, 241, 236, 0.09);
   border-radius: 16px;
   background: #1f1f1d;
-  box-shadow: 0 20px 24px -16px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 .latest.in-view {
   transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
@@ -1088,7 +1089,7 @@ html, body { overflow-x: clip; }
   border: 1px solid rgba(242, 241, 236, 0.07);
   border-radius: 14px;
   background: #191917;
-  box-shadow: 0 10px 18px -12px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   transition: translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), background-color 0.3s ease,
     border-color 0.3s ease, box-shadow 0.45s ease;
 }
@@ -1098,7 +1099,7 @@ html, body { overflow-x: clip; }
     translate: 0 -4px;
     background: #1f1f1d;
     border-color: rgba(242, 241, 236, 0.12);
-    box-shadow: 0 24px 26px -18px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.6);
   }
 }
 @media (hover: none) {
@@ -1106,7 +1107,7 @@ html, body { overflow-x: clip; }
     translate: 0 -4px;
     background: #1f1f1d;
     border-color: rgba(242, 241, 236, 0.12);
-    box-shadow: 0 24px 26px -18px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.6);
   }
 }
 @media (max-width: 720px) {
