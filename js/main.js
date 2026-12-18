@@ -118,8 +118,11 @@ tracklistRows.forEach((row, i) => {
 // from the mouse moving (a Spotify player counts as its song), the mouse
 // leaving the page, and scrolling (re-checks what's under the mouse).
 if (hasHover) {
-  const OPEN_MS = 720;  // 0.2s delay + 0.5s drop in style.css
-  const CLOSE_MS = 560; // 0.5s fold in style.css
+  // Timings match style.css. Open: the line draws (0.3s), then the cover
+  // drops (0.5s). Close: the cover folds (0.5s), then the line shrinks away
+  // (0.25s) -- the next drop only starts once the line has fully gone.
+  const OPEN_MS = 820;
+  const CLOSE_MS = 800;
   let hovered = null;   // the song under the mouse right now
   let shown = null;     // { preview, cover } currently dropped down, or null
   let busy = false;     // an animation is playing
