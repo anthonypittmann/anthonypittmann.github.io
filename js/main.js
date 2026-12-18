@@ -108,52 +108,97 @@ tracklistRows.forEach((row, i) => {
 
 // Desktop: the cover only shows while a song is hovered, one at a time.
 // It sits at the top of its section and sticks while you scroll through it.
-// Hovering a song drops that section's cover down from a thin line. Moving
-// to another song replays it: the cover folds up, swaps to the new song,
-// and drops down again. Moving off the songs folds it away. The short
-// delay stops it flickering closed while crossing the gap between songs.
+// Hovering a song drops that section's cover down from a thin line; moving
+// to another song folds it up, swaps the artwork and drops it again; moving
+// off the songs folds it away.
+//
+// Animations are never cut off: each fold or drop plays to the end, then
+// the cover catches up with wherever the mouse is *now* (songs skipped over
+// on the way are ignored). Which song is hovered is tracked in one place
+// from the mouse moving (a Spotify player counts as its song), the mouse
+// leaving the page, and scrolling (re-checks what's under the mouse).
 if (hasHover) {
-  const FOLD_MS = 500; // matches the 0.5s fold in style.css
-  let closeTimer = null;
-  let swapTimer = null;
+  const OPEN_MS = 720;  // 0.2s delay + 0.5s drop in style.css
+  const CLOSE_MS = 560; // 0.5s fold in style.css
+  let hovered = null;   // the song under the mouse right now
+  let shown = null;     // { preview, cover } currently dropped down, or null
+  let busy = false;     // an animation is playing
+  let nullTimer = null;
+  let mouseX = -1;
+  let mouseY = -1;
 
-  const closeAllExcept = (keep) => {
-    document.querySelectorAll(".work__preview.is-open").forEach((p) => {
-      if (p !== keep) p.classList.remove("is-open");
-    });
+  const settle = (ms) => {
+    busy = true;
+    setTimeout(() => { busy = false; step(); }, ms);
   };
 
-  document.querySelectorAll(".tracklist__row").forEach((row) => {
-    row.addEventListener("mouseenter", () => {
-      clearTimeout(closeTimer);
-      clearTimeout(swapTimer);
-      const preview = row.closest(".work__body").querySelector(".work__preview");
-      closeAllExcept(preview);
-
-      // highlight the song straight away
-      document.querySelectorAll(".tracklist__row").forEach((r) => r.classList.toggle("is-touched", r === row));
-
-      const showing = preview.querySelector(".work__preview-item.is-active");
-      const sameSong = showing && showing.dataset.cover === row.dataset.cover;
-      if (preview.classList.contains("is-open") && !sameSong) {
-        preview.classList.remove("is-open"); // fold up...
-        swapTimer = setTimeout(() => {
-          selectRow(row); // ...swap while hidden...
-          preview.classList.add("is-open"); // ...and drop down again
-        }, FOLD_MS);
-      } else {
-        selectRow(row);
-        preview.classList.add("is-open");
+  // Move one animation closer to matching `hovered`, then wait for it.
+  const step = () => {
+    if (busy) return;
+    const target = hovered;
+    if (!target) {
+      if (shown) {
+        shown.preview.classList.remove("is-open");
+        shown = null;
+        settle(CLOSE_MS);
       }
-    });
-    row.addEventListener("mouseleave", () => {
-      clearTimeout(closeTimer);
-      closeTimer = setTimeout(() => {
-        clearTimeout(swapTimer);
-        closeAllExcept(null);
-      }, 150);
-    });
+      return;
+    }
+    const preview = target.closest(".work__body").querySelector(".work__preview");
+    if (shown && shown.preview === preview && shown.cover === target.dataset.cover) return;
+    if (shown) {
+      shown.preview.classList.remove("is-open"); // fold the old one first
+      shown = null;
+      settle(CLOSE_MS);
+      return;
+    }
+    selectRow(target); // swap the artwork while folded...
+    preview.classList.add("is-open"); // ...and drop it down
+    shown = { preview, cover: target.dataset.cover };
+    settle(OPEN_MS);
+  };
+
+  const setHovered = (row) => {
+    clearTimeout(nullTimer);
+    if (!row) {
+      // short grace period so crossing the gap between two songs doesn't count
+      nullTimer = setTimeout(() => { hovered = null; step(); }, 150);
+      return;
+    }
+    if (row === hovered) return;
+    hovered = row;
+    // the song lights up straight away; the cover follows when it can
+    document.querySelectorAll(".tracklist__row").forEach((r) => r.classList.toggle("is-touched", r === row));
+    step();
+  };
+
+  const rowAt = (x, y) => {
+    const el = x < 0 ? null : document.elementFromPoint(x, y);
+    return el ? el.closest(".tracklist__row") : null;
+  };
+
+  document.addEventListener("mouseover", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    setHovered(e.target.closest ? e.target.closest(".tracklist__row") : null);
   });
+  document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => {
+    mouseX = -1;
+    setHovered(null);
+  });
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      setHovered(rowAt(mouseX, mouseY));
+    });
+  }, { passive: true });
 }
 
 // Touch devices have no :hover, so the divider line there (v39 made it
