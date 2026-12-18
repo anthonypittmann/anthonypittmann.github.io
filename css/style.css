@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
 
-  --bg: #111110;
+  --bg: #151514;
   --fg: #f2f1ec;
   --fg-dim: #8c8c88;
   --line: rgba(242, 241, 236, 0.14);
@@ -48,17 +48,6 @@ ul, ol {
 
 h1, h2 {
   margin: 0;
-}
-
-/* subtle static grain to keep pure black/white from feeling flat */
-.grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ---------- nav ---------- */
@@ -959,7 +948,7 @@ section {
   inset: 7px calc(-1 * var(--pad));
   z-index: -1;
   border-radius: 14px;
-  background: #1b1b19;
+  background: #1f1f1d;
   border: 1px solid rgba(242, 241, 236, 0.09);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   opacity: 0;
@@ -999,7 +988,7 @@ section {
   max-width: 460px;
   border: 1px solid rgba(242, 241, 236, 0.09);
   border-radius: 16px;
-  background: #1b1b19;
+  background: #1f1f1d;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 .latest.in-view {
@@ -1088,18 +1077,6 @@ html, body { overflow-x: clip; }
 .nav__links a:active::after, .nav__links a:focus-visible::after { transform: scaleX(1); }
 
 /* ---------- section definition (trial) ---------- */
-/* one layer of film grain over the whole page */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  /* stays under the menu (z 10): on top of it, iPhone Safari leaves a
-     see-through gap behind the clock */
-  z-index: 9;
-  pointer-events: none;
-  opacity: 0.045;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 /* newer iPhones show the page behind the clock, so a slid-away menu still
    peeked through there: fade it out as it slides */
 .nav { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }
@@ -1111,7 +1088,7 @@ body::after {
   padding: 48px 40px 40px;
   border: 1px solid rgba(242, 241, 236, 0.07);
   border-radius: 14px;
-  background: #151513;
+  background: #191917;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   transition: translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), background-color 0.3s ease,
     border-color 0.3s ease, box-shadow 0.45s ease;
@@ -1120,7 +1097,7 @@ body::after {
 @media (hover: hover) {
   .about__card:hover {
     translate: 0 -4px;
-    background: #1b1b19;
+    background: #1f1f1d;
     border-color: rgba(242, 241, 236, 0.12);
     box-shadow: 0 22px 46px rgba(0, 0, 0, 0.6);
   }
@@ -1128,7 +1105,7 @@ body::after {
 @media (hover: none) {
   .about__card.in-frame {
     translate: 0 -4px;
-    background: #1b1b19;
+    background: #1f1f1d;
     border-color: rgba(242, 241, 236, 0.12);
     box-shadow: 0 22px 46px rgba(0, 0, 0, 0.6);
   }
