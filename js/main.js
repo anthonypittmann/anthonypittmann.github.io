@@ -100,33 +100,58 @@ tracklistRows.forEach((row, i) => {
   // Phones fire a fake "mouseenter" on tap, which left a tapped row lit
   // while scrolling lit another one -- so hover is mouse-only too.
   if (hasHover) {
-    row.addEventListener("mouseenter", () => selectRow(row));
+    // (hover itself is handled by the cover code further down, so the
+    // cover can fold up before it swaps to the new song)
     row.addEventListener("click", () => selectRow(row));
   }
 });
 
 // Desktop: the cover only shows while a song is hovered, one at a time.
 // It sits at the top of its section and sticks while you scroll through it.
-// Hovering a song drops that section's cover down (and folds the other one
-// up); moving off the songs folds it away. The short delay stops it
-// flickering closed while the mouse crosses the gap between two songs.
+// Hovering a song drops that section's cover down from a thin line. Moving
+// to another song replays it: the cover folds up, swaps to the new song,
+// and drops down again. Moving off the songs folds it away. The short
+// delay stops it flickering closed while crossing the gap between songs.
 if (hasHover) {
+  const FOLD_MS = 500; // matches the 0.5s fold in style.css
   let closeTimer = null;
-  const openPreview = (preview) => {
-    clearTimeout(closeTimer);
+  let swapTimer = null;
+
+  const closeAllExcept = (keep) => {
     document.querySelectorAll(".work__preview.is-open").forEach((p) => {
-      if (p !== preview) p.classList.remove("is-open");
+      if (p !== keep) p.classList.remove("is-open");
     });
-    if (preview) preview.classList.add("is-open");
   };
 
   document.querySelectorAll(".tracklist__row").forEach((row) => {
     row.addEventListener("mouseenter", () => {
-      openPreview(row.closest(".work__body").querySelector(".work__preview"));
+      clearTimeout(closeTimer);
+      clearTimeout(swapTimer);
+      const preview = row.closest(".work__body").querySelector(".work__preview");
+      closeAllExcept(preview);
+
+      // highlight the song straight away
+      document.querySelectorAll(".tracklist__row").forEach((r) => r.classList.toggle("is-touched", r === row));
+
+      const showing = preview.querySelector(".work__preview-item.is-active");
+      const sameSong = showing && showing.dataset.cover === row.dataset.cover;
+      if (preview.classList.contains("is-open") && !sameSong) {
+        preview.classList.remove("is-open"); // fold up...
+        swapTimer = setTimeout(() => {
+          selectRow(row); // ...swap while hidden...
+          preview.classList.add("is-open"); // ...and drop down again
+        }, FOLD_MS);
+      } else {
+        selectRow(row);
+        preview.classList.add("is-open");
+      }
     });
     row.addEventListener("mouseleave", () => {
       clearTimeout(closeTimer);
-      closeTimer = setTimeout(() => openPreview(null), 150);
+      closeTimer = setTimeout(() => {
+        clearTimeout(swapTimer);
+        closeAllExcept(null);
+      }, 150);
     });
   });
 }
