@@ -66,10 +66,11 @@ const tracklistRows = document.querySelectorAll(".tracklist__row");
 // in place once the pointer leaves, showing whichever track was selected
 // last, rather than reverting the moment you stop hovering.
 function selectRow(row) {
-  // Each section (Work, Productions) has its own list and its own cover,
-  // so only touch the rows and cover inside the section this row is in.
+  // Only one song is highlighted across the whole page, so moving from
+  // Credits down to Original Releases clears the one above. Each section
+  // keeps its own cover on the right, so that part stays per section.
   const section = row.closest(".work") || document;
-  section.querySelectorAll(".tracklist__row").forEach((r) => r.classList.remove("is-touched"));
+  document.querySelectorAll(".tracklist__row").forEach((r) => r.classList.remove("is-touched"));
   row.classList.add("is-touched");
 
   const item = section.querySelector(
@@ -96,8 +97,10 @@ const hasHover = window.matchMedia("(hover: hover)").matches;
 
 tracklistRows.forEach((row, i) => {
   row.style.setProperty("--i", i);
-  row.addEventListener("mouseenter", () => selectRow(row));
+  // Phones fire a fake "mouseenter" on tap, which left a tapped row lit
+  // while scrolling lit another one -- so hover is mouse-only too.
   if (hasHover) {
+    row.addEventListener("mouseenter", () => selectRow(row));
     row.addEventListener("click", () => selectRow(row));
   }
 });
@@ -134,6 +137,9 @@ if (!hasHover) {
 
     tracklistRows.forEach((row) => {
       row.classList.toggle("in-frame", row === closestRow);
+      // Only one song lit across both sections: once scrolling moves on
+      // to another song, drop any highlight left from playing this one.
+      if (closestRow && row !== closestRow) row.classList.remove("is-touched");
     });
   }
 
