@@ -1149,8 +1149,8 @@ html, body { overflow-x: clip; }
     transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1);
   }
   /* The thin line only shows during the animation: it draws in, the cover
-     drops from it, then it fades. Closing: it reappears, the cover folds up
-     into it, then it shrinks away. */
+     drops from it, then it fades. Closing: it reappears and shrinks away
+     while the cover folds up into it, both at the same time. */
   .work__preview::before {
     content: "";
     position: absolute;
@@ -1160,9 +1160,9 @@ html, body { overflow-x: clip; }
     height: 1px;
     background: var(--line-strong);
     transform: scaleX(0);
-    transform-origin: left;
+    transform-origin: center; /* grows out from the middle both ways, closes back into it */
     opacity: 1;
-    transition: transform 0.25s ease 0.5s, opacity 0.1s ease 0s;
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0s, opacity 0.1s ease 0s;
   }
   .work__preview.is-open {
     clip-path: inset(0 0 -2px 0);

@@ -119,10 +119,10 @@ tracklistRows.forEach((row, i) => {
 // leaving the page, and scrolling (re-checks what's under the mouse).
 if (hasHover) {
   // Timings match style.css. Open: the line draws (0.3s), then the cover
-  // drops (0.5s). Close: the cover folds (0.5s), then the line shrinks away
-  // (0.25s) -- the next drop only starts once the line has fully gone.
+  // drops (0.5s). Close: the cover folds up while the line shrinks away
+  // (both 0.5s) -- the next drop only starts once both are fully gone.
   const OPEN_MS = 820;
-  const CLOSE_MS = 800;
+  const CLOSE_MS = 540;
   let hovered = null;   // the song under the mouse right now
   let shown = null;     // { preview, cover } currently dropped down, or null
   let busy = false;     // an animation is playing
