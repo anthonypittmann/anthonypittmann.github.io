@@ -225,7 +225,10 @@ if (!hasHover) {
 
     tracklistRows.forEach((row) => {
       const rect = row.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return; // off-screen
+      // Only the song crossing the middle of the screen lights up, so in the
+      // gap between sections nothing is lit, and the next song (e.g. Up Down)
+      // only lights once it has scrolled up to the middle.
+      if (rect.top > viewportCenter || rect.bottom < viewportCenter) return;
       const rowCenter = rect.top + rect.height / 2;
       const distance = Math.abs(rowCenter - viewportCenter);
       if (distance < closestDistance) {
