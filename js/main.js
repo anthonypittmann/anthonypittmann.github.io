@@ -1,3 +1,5 @@
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 function splitIntoWords(el) {
   const words = el.textContent.trim().split(/\s+/);
   el.innerHTML = words
@@ -8,11 +10,11 @@ function splitIntoWords(el) {
     .join(" ");
 }
 
-document.querySelectorAll(".flow-words").forEach(splitIntoWords);
-
-function startReveals() {
+async function startReveals() {
+  if (!window.IntersectionObserver) return;
   const observer = new IntersectionObserver(
     (entries) => {
+      clearTimeout(fallback);
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("in-view");
@@ -23,19 +25,28 @@ function startReveals() {
     { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
   );
 
-  document
-    .querySelectorAll(".reveal, .flow-words")
-    .forEach((el) => observer.observe(el));
+  // Stage the entrance before fonts swap, but never wait indefinitely
+  // for the font network or an observer that fails to deliver.
+  const root = document.documentElement;
+  const showAll = () => {
+    observer.disconnect();
+    root.classList.remove("reveal-ready");
+  };
+  const fallback = setTimeout(showAll, 3000);
+  document.querySelectorAll(".flow-words").forEach(splitIntoWords);
+  root.classList.add("reveal-ready");
+  try {
+    await document.fonts?.ready;
+    if (!root.classList.contains("reveal-ready")) return;
+    document.querySelectorAll(".reveal, .flow-words").forEach((el) => observer.observe(el));
+  } catch (error) {
+    clearTimeout(fallback);
+    showAll();
+    throw error;
+  }
 }
 
-// Wait for webfonts to finish swapping in before starting any reveal
-// transitions, so a mid-transition font-swap reflow can't leave elements
-// visually overlapping.
-if (document.fonts && document.fonts.status !== "loaded") {
-  document.fonts.ready.then(startReveals);
-} else {
-  startReveals();
-}
+startReveals().catch((error) => console.warn("Skipping scroll reveals", error));
 
 const nav = document.querySelector(".nav");
 let lastScrollY = window.scrollY;
@@ -126,13 +137,18 @@ if (hasHover) {
   let hovered = null;   // the song under the mouse right now
   let shown = null;     // { preview, cover } currently dropped down, or null
   let busy = false;     // an animation is playing
+  let animationTimer;
   let nullTimer = null;
   let mouseX = -1;
   let mouseY = -1;
 
   const settle = (ms) => {
+    if (reducedMotion.matches) {
+      step();
+      return;
+    }
     busy = true;
-    setTimeout(() => { busy = false; step(); }, ms);
+    animationTimer = setTimeout(() => { busy = false; step(); }, ms);
   };
 
   // Move one animation closer to matching `hovered`, then wait for it.
@@ -160,6 +176,13 @@ if (hasHover) {
     shown = { preview, cover: target.dataset.cover };
     settle(OPEN_MS);
   };
+
+  reducedMotion.addEventListener?.("change", () => {
+    if (!reducedMotion.matches) return;
+    clearTimeout(animationTimer);
+    busy = false;
+    step();
+  });
 
   const setHovered = (row) => {
     clearTimeout(nullTimer);
@@ -287,13 +310,7 @@ function formatTime(seconds) {
   return `${m}:${s}`;
 }
 
-// Rows for tracks that are actually released on Spotify use Spotify's own
-// official embed player instead of the custom waveform -- a play there
-// counts as a real Spotify stream (same royalty rules as the app), unlike
-// the self-hosted waveform player which doesn't pay the artist anything.
-// Mark a row for this by putting the Spotify track ID (from Spotify's
-// Share -> Embed track) on its .tracklist__player as data-spotify-track,
-// with no button/waveform markup inside -- this fills it in.
+// Replace each ordinary track link only once its titled player is ready to insert.
 document.querySelectorAll(".tracklist__player[data-spotify-track]").forEach((player) => {
   // The rounding/clipping lives on this wrapper div, not the iframe
   // itself -- rounding an iframe directly can leave a 1px corner gap
@@ -305,7 +322,11 @@ document.querySelectorAll(".tracklist__player[data-spotify-track]").forEach((pla
   wrap.className = "spotify-embed";
 
   const iframe = document.createElement("iframe");
+  const row = player.closest(".tracklist__row");
+  const title = row?.querySelector(".tracklist__title")?.textContent.trim();
+  const artist = row?.querySelector(".tracklist__artist")?.textContent.trim();
   iframe.src = `https://open.spotify.com/embed/track/${player.dataset.spotifyTrack}?utm_source=generator&theme=0`;
+  iframe.title = title && artist ? `Spotify player: ${title} by ${artist}` : "Spotify music player";
   iframe.width = "100%";
   iframe.height = "152";
   iframe.frameBorder = "0";
@@ -313,7 +334,7 @@ document.querySelectorAll(".tracklist__player[data-spotify-track]").forEach((pla
   iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
 
   wrap.appendChild(iframe);
-  player.appendChild(wrap);
+  player.replaceChildren(wrap);
 });
 
 // Playing a track selects its row, like hovering does.
@@ -322,17 +343,44 @@ document.addEventListener("ap:play", (event) => {
   if (row) selectRow(row);
 });
 
+// Share the same landing position for clicks, direct links and history.
+function landOn(target, smooth) {
+  const centered = target.id === "latest-track";
+  if (centered && hasHover) {
+    tracklistRows.forEach((row) => row.classList.toggle("is-touched", row === target));
+  }
+  target.focus({ preventScroll: true });
+
+  // Layout offsets exclude the 16px transform of a row still revealing.
+  let top = 0;
+  for (let el = target; el; el = el.offsetParent) top += el.offsetTop;
+  top -= centered ? (window.innerHeight - target.offsetHeight) / 2 : nav.offsetHeight;
+  window.scrollTo({ top, behavior: smooth && !reducedMotion.matches ? "smooth" : "auto" });
+}
+
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener("click", (e) => {
-    const target = document.getElementById(link.getAttribute("href").slice(1));
+  link.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
 
-    e.preventDefault();
-    const top =
-      target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight;
-    window.scrollTo({ top, behavior: "smooth" });
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    event.preventDefault();
+    landOn(target, true);
   });
 });
+
+function restoreAnchor() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('main [tabindex="-1"]')) landOn(target, false);
+}
+window.addEventListener("hashchange", restoreAnchor);
+if (location.hash) {
+  const initialHash = location.hash;
+  window.addEventListener("load", () => {
+    if (location.hash === initialHash) restoreAnchor();
+  }, { once: true });
+}
 
 // Underline the menu item for the section you're in.
 const navSections = [...document.querySelectorAll('.nav__links a[href^="#"]')]
@@ -407,20 +455,6 @@ document.querySelectorAll(".tracklist__row").forEach((row) => {
     if (event.target === row && event.propertyName === "transform") row.classList.add("is-revealed");
   });
 });
-
-// The hero card glides down to that track in the list.
-const latestCard = document.querySelector(".latest");
-if (latestCard) {
-  latestCard.addEventListener("click", (event) => {
-    const row = document.querySelector(latestCard.getAttribute("href"));
-    if (!row) return;
-    event.preventDefault();
-    row.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (window.matchMedia("(hover: hover)").matches) {
-      document.querySelectorAll(".tracklist__row").forEach((r) => r.classList.toggle("is-touched", r === row));
-    }
-  });
-}
 
 // Phones: lift the hero card once it scrolls toward the middle of the screen.
 const heroCard = document.querySelector(".latest");

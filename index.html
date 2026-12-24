@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=119">
+<link rel="stylesheet" href="css/style.css?v=120">
 </head>
 <body>
 
@@ -45,7 +45,7 @@
 
 <main>
 
-  <section id="top" class="hero">
+  <section id="top" tabindex="-1" class="hero">
     <p class="hero__eyebrow flow-words">Mixing &amp; Recording Engineer — Producer</p>
 
     <h1 class="hero__title">
@@ -69,7 +69,7 @@
     </div>
   </section>
 
-  <section id="work" class="work">
+  <section id="work" tabindex="-1" class="work">
     <div class="section-head reveal">
       <span class="section-head__channel">CH 01</span>
       <h2 class="line-mask reveal"><span class="reveal-text">Selected Credits</span></h2>
@@ -78,14 +78,16 @@
 
     <div class="work__body">
       <ol class="tracklist">
-        <li class="tracklist__row reveal" id="latest-track" data-cover="1">
+        <li class="tracklist__row reveal" id="latest-track" tabindex="-1" data-cover="1">
           <span class="tracklist__cover" aria-hidden="true"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0271412b00ddd10dc981604df3" alt="The Precipice (Writer's Cut) artwork" loading="lazy"></span>
           <span class="tracklist__num">01</span>
           <span class="tracklist__title">The Precipice (Writer's Cut)</span>
           <span class="tracklist__artist">The New Mary Jane</span>
           <span class="tracklist__tags"><em class="tag--addmix">Additional Mix Engineer</em></span>
           <span class="tracklist__time">3:39</span>
-          <div class="tracklist__player" data-spotify-track="4QkP34uPpjH32hfmqpyRp3"></div>
+          <div class="tracklist__player" data-spotify-track="4QkP34uPpjH32hfmqpyRp3">
+            <a class="spotify-fallback" href="https://open.spotify.com/track/4QkP34uPpjH32hfmqpyRp3" target="_blank" rel="noopener">Listen to The Precipice (Writer's Cut) on Spotify ↗</a>
+          </div>
         </li>
       </ol>
 
@@ -99,7 +101,7 @@
     </div>
   </section>
 
-  <section id="productions" class="work">
+  <section id="productions" tabindex="-1" class="work">
     <div class="section-head reveal">
       <span class="section-head__channel">CH 02</span>
       <h2 class="line-mask reveal"><span class="reveal-text">Original Releases</span></h2>
@@ -115,7 +117,9 @@
           <span class="tracklist__artist">Pittman</span>
           <span class="tracklist__tags"><em class="tag--producer">Producer</em><em class="tag--mix">Mix Engineer</em><em class="tag--master">Mastering Engineer</em></span>
           <span class="tracklist__time">2:15</span>
-          <div class="tracklist__player" data-spotify-track="31Wz0SneRYDly9q5uKHnmK"></div>
+          <div class="tracklist__player" data-spotify-track="31Wz0SneRYDly9q5uKHnmK">
+            <a class="spotify-fallback" href="https://open.spotify.com/track/31Wz0SneRYDly9q5uKHnmK" target="_blank" rel="noopener">Listen to Up Down on Spotify ↗</a>
+          </div>
         </li>
         <li class="tracklist__row reveal" data-cover="2">
           <span class="tracklist__cover" aria-hidden="true"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67616d0000b27331ba103bd535b0fa8a6238da" alt="Overdose single artwork" loading="lazy"></span>
@@ -124,7 +128,9 @@
           <span class="tracklist__artist">Pittman</span>
           <span class="tracklist__tags"><em class="tag--producer">Producer</em><em class="tag--mix">Mix Engineer</em><em class="tag--master">Mastering Engineer</em></span>
           <span class="tracklist__time">2:55</span>
-          <div class="tracklist__player" data-spotify-track="4yNeCk7j8N7XQOglvuGSjC"></div>
+          <div class="tracklist__player" data-spotify-track="4yNeCk7j8N7XQOglvuGSjC">
+            <a class="spotify-fallback" href="https://open.spotify.com/track/4yNeCk7j8N7XQOglvuGSjC" target="_blank" rel="noopener">Listen to Overdose on Spotify ↗</a>
+          </div>
         </li>
       </ol>
 
@@ -139,7 +145,7 @@
     </div>
   </section>
 
-  <section id="about" class="about">
+  <section id="about" tabindex="-1" class="about">
     <div class="section-head reveal">
       <span class="section-head__channel">CH 03</span>
       <h2 class="line-mask reveal"><span class="reveal-text">About</span></h2>
@@ -181,7 +187,7 @@
     </div>
   </section>
 
-  <section id="contact" class="contact">
+  <section id="contact" tabindex="-1" class="contact">
     <div class="section-head reveal">
       <span class="section-head__channel">CH 04</span>
       <h2 class="line-mask reveal"><span class="reveal-text">Contact</span></h2>
@@ -209,6 +215,6 @@
 
 </main>
 
-<script src="js/main.js?v=84"></script>
+<script src="js/main.js?v=85"></script>
 </body>
 </html>

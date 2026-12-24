@@ -161,6 +161,16 @@ section {
   z-index: 2;
 }
 
+section[id],
+.tracklist__row[id] {
+  scroll-margin-top: 100px;
+}
+
+main [tabindex="-1"]:focus-visible {
+  outline: 2px solid var(--fg-dim);
+  outline-offset: -2px;
+}
+
 .section-head {
   display: flex;
   align-items: baseline;
@@ -331,8 +341,9 @@ section {
    (iOS's sticky-hover-after-tap quirk), which greyed out the whole
    list instead of just spotlighting one row -- not wanted on touch. */
 @media (hover: hover) {
-  .tracklist:hover .tracklist__row {
-    opacity: 0.45;
+  .tracklist:hover .tracklist__row:not(:hover):not(.is-touched) .tracklist__title,
+  .tracklist:hover .tracklist__row:not(:hover):not(.is-touched) .tracklist__cover {
+    opacity: 0.72;
   }
 }
 
@@ -464,6 +475,21 @@ section {
   display: block;
   width: 100%;
   border: 0;
+}
+
+.spotify-fallback {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--fg);
+}
+
+.spotify-fallback:hover,
+.spotify-fallback:focus-visible {
+  border-bottom-color: var(--fg);
 }
 
 /* Spotify's dark card is a fixed grey (31,31,31) that can't be styled
@@ -740,7 +766,14 @@ section {
 }
 
 /* ---------- scroll reveal ---------- */
+/* Content is readable by default. JavaScript opts into the hidden starting
+   state only after the reveal system has initialized successfully. */
 .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-ready .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
@@ -748,7 +781,7 @@ section {
               background 0.25s ease;
 }
 
-.reveal.in-view {
+.reveal-ready .reveal.in-view {
   opacity: 1;
   transform: translateY(0);
 }
@@ -761,11 +794,14 @@ section {
 
 .line-mask .reveal-text {
   display: block;
+}
+
+.reveal-ready .line-mask .reveal-text {
   transform: translateY(105%);
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.line-mask.in-view .reveal-text {
+.reveal-ready .line-mask.in-view .reveal-text {
   transform: translateY(0);
 }
 
@@ -778,6 +814,9 @@ section {
 
 .flow-words .word-inner {
   display: inline-block;
+}
+
+.reveal-ready .flow-words .word-inner {
   opacity: 0;
   transform: translateY(70%);
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
@@ -785,7 +824,7 @@ section {
   transition-delay: calc(var(--i, 0) * 35ms);
 }
 
-.flow-words.in-view .word-inner {
+.reveal-ready .flow-words.in-view .word-inner {
   opacity: 1;
   transform: translateY(0);
 }
@@ -957,7 +996,7 @@ section {
   transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 .tracklist__row > * {
-  transition: translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), color 0.25s ease;
+  transition: translate 0.45s cubic-bezier(0.2, 1.4, 0.4, 1), color 0.25s ease, opacity 0.25s ease;
 }
 .tracklist__row.is-touched::before { opacity: 1; transform: none; }
 @media (hover: hover) {
@@ -1044,8 +1083,9 @@ section {
 @media (hover: none) {
   .tracklist__row.in-frame::before { translate: 0 -3px; }
   .tracklist__row.in-frame > * { translate: 0 -3px; }
-  .tracklist:has(.in-frame) .tracklist__row.in-view:not(.in-frame):not(:has(.is-playing)) {
-    opacity: 0.65 !important; /* softer than the mouse version, stays readable */
+  .tracklist:has(.in-frame) .tracklist__row.in-view:not(.in-frame):not(:has(.is-playing)) .tracklist__title,
+  .tracklist:has(.in-frame) .tracklist__row.in-view:not(.in-frame):not(:has(.is-playing)) .tracklist__cover {
+    opacity: 0.72; /* metadata stays at full contrast while the title recedes */
   }
   /* a tapped or playing track doesn't keep a second card once you scroll on */
   .tracklist__row.is-touched:not(.in-frame)::before { opacity: 0; transform: scale(0.975); }
@@ -1081,6 +1121,14 @@ html, body { overflow-x: clip; }
    peeked through there: fade it out as it slides */
 .nav { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease; }
 .nav.nav--hidden { opacity: 0; pointer-events: none; }
+
+/* Focus can arrive mid-slide, even after the hidden class is gone. */
+.nav:focus-within {
+  transition: none;
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+}
 
 /* About sits in a bubble that pops like the tracks do */
 .about__card {
@@ -1188,6 +1236,36 @@ html, body { overflow-x: clip; }
     transition-delay: 0.3s;
   }
 }
+/* Keep keyboard focus visible even before the scroll observer fires. */
+.reveal-ready .reveal:focus-within,
+.reveal-ready .line-mask:focus-within .reveal-text {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .work__preview, .work__preview *, .work__preview::before { transition: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal-ready .reveal,
+  .reveal-ready .line-mask .reveal-text,
+  .reveal-ready .flow-words .word-inner {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero__scroll i,
+  .latest,
+  .latest__art img,
+  .tracklist__row,
+  .tracklist__row::before,
+  .tracklist__row > *,
+  .about__card {
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
 }
